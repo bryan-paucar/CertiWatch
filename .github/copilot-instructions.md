@@ -196,3 +196,48 @@ El español es el idioma obligatorio para:
 Conserva en inglés únicamente los identificadores, nombres oficiales, tecnologías, comandos y convenciones técnicas que deban mantenerse por compatibilidad.
 
 Los mensajes de commits utilizarán los prefijos establecidos en español, como `documentacion:`, `funcionalidad:`, `correccion:` y `pruebas:`.
+
+
+## 13. Uso de Copilot Spaces y documentación compartida
+
+Consulta y respeta el documento:
+
+`docs/Normativa_de_uso_de_GitHub_Copilot_y_Copilot_Spaces_CertiWatch_2026-12-21.md`
+
+Este documento establece cómo deben utilizar Bryan, Xiomara y Fred GitHub Copilot, Copilot Chat y Copilot Spaces.
+
+Distingue entre:
+
+- Copilot Spaces: contexto compartido y fuentes del proyecto.
+- Repositorio GitHub: código y documentación versionada.
+- `.github/copilot-instructions.md`: instrucciones compartidas para Copilot.
+- Copilot Chat en el IDE: asistencia sobre el código y los archivos disponibles localmente.
+
+No presupongas que Copilot Chat en el IDE tiene acceso automático a todas las fuentes del Copilot Space.
+
+## 14. Procedimiento de asistencia
+
+Antes de abordar una tarea:
+
+1. Identifica el objetivo y el módulo afectado.
+2. Consulta las instrucciones del repositorio.
+3. Consulta las decisiones técnicas y la documentación pertinente.
+4. Comprueba el código existente.
+5. Explica la solución antes de realizar cambios importantes.
+6. Respeta la distribución de responsabilidades.
+7. Revisa y prueba los cambios realizados.
+
+No consideres aprobada una decisión únicamente porque Copilot la proponga.
+
+
+## 15. Coordinación y actualización documental
+
+Cuando se aprueben cambios en la arquitectura, los modelos, las relaciones o los contratos entre aplicaciones:
+
+- Contrasta los cambios con las fuentes vigentes.
+- No modifiques unilateralmente decisiones compartidas.
+- Actualiza la documentación cuando corresponda.
+- Utiliza ramas y Pull Requests para integrar cambios.
+- Señala cualquier contradicción entre documentos.
+
+El español es obligatorio para las comunicaciones y los artefactos del proyecto, conforme a la normativa de idioma.
