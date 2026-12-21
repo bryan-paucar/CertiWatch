@@ -188,11 +188,26 @@ El español es el idioma obligatorio para:
 
 - Comunicaciones del proyecto.
 - Documentación.
-- Mensajes de commits.
+- Descripciones de commits.
 - Títulos y descripciones de Pull Requests.
 - Comentarios de revisión.
 - Textos de interfaz y correos electrónicos.
 
-Conserva en inglés únicamente los identificadores, nombres oficiales, tecnologías, comandos y convenciones técnicas que deban mantenerse por compatibilidad.
+Conserva en inglés los identificadores, nombres oficiales, tecnologías, comandos y convenciones técnicas que deban mantenerse por compatibilidad.
 
-Los mensajes de commits utilizarán los prefijos establecidos en español, como `documentacion:`, `funcionalidad:`, `correccion:` y `pruebas:`.
+### Convención de commits
+
+Utiliza obligatoriamente Conventional Commits con este formato:
+
+`tipo(ámbito): descripción del cambio`
+
+- El tipo se escribirá en inglés: `feat`, `fix`, `test`, `docs`, `refactor`, `style`, `perf`, `build`, `ci` o `chore`.
+- El ámbito será opcional y podrá identificar la aplicación afectada: `domains`, `accounts`, `certificates` o `notifications`.
+- La descripción se redactará en español.
+- No utilices los antiguos prefijos en español como `funcionalidad:`, `correccion:`, `pruebas:` o `documentacion:`.
+
+Ejemplo:
+
+`feat(domains): añadir modelo de dominios y sus pruebas`
+
+La normativa de idioma y comunicación del proyecto es la referencia principal ante cualquier duda sobre esta convención.
