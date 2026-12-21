@@ -1,3 +1,12 @@
-from django.db import models
+from django.contrib.auth.models import AbstractUser
 
-# Create your models here.
+
+class User(AbstractUser):
+    """
+    Modelo de usuario personalizado de CertiWatch.
+
+    Hereda los campos y funcionalidades del sistema
+    de autenticación de Django.
+    """
+
+    pass
