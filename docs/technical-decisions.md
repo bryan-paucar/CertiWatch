@@ -1,8 +1,8 @@
 # **CertiWatch — Documento de decisiones técnicas iniciales**
 
-**Proyecto:** CertiWatch  
-**Tipo:** Aplicación web de gestión y monitorización de certificados digitales y dominios.  
-**Fecha:** 20 de diciembre de 2026  
+**Proyecto:** CertiWatch
+**Tipo:** Aplicación web de gestión y monitorización de certificados digitales y dominios.
+**Fecha:** 20 de diciembre de 2026
 **Estado:** Propuesta de decisiones técnicas para aprobación del equipo.
 
 ---
@@ -49,11 +49,11 @@ Se recomienda utilizar Visual Studio Code como editor común y GitHub Copilot co
 
 La IA se utilizará como apoyo para:
 
-* Generar código y estructuras iniciales.  
-* Implementar funcionalidades.  
-* Crear pruebas automatizadas.  
-* Detectar y resolver errores.  
-* Refactorizar código.  
+* Generar código y estructuras iniciales.
+* Implementar funcionalidades.
+* Crear pruebas automatizadas.
+* Detectar y resolver errores.
+* Refactorizar código.
 * Elaborar documentación técnica.
 
 El equipo deberá revisar y comprender todo el código generado antes de integrarlo.
@@ -66,12 +66,12 @@ Se propone crear un repositorio llamado `certiwatch`.
 
 ### **4.1. Configuración inicial**
 
-* Repositorio privado durante el desarrollo.  
-* Acceso de escritura para los tres integrantes.  
-* Rama principal `main`.  
-* Rama de integración `develop`.  
-* Ramas temporales para funcionalidades.  
-* Integración de cambios mediante Pull Requests.  
+* Repositorio privado durante el desarrollo.
+* Acceso de escritura para los tres integrantes.
+* Rama principal `main`.
+* Rama de integración `develop`.
+* Ramas temporales para funcionalidades.
+* Integración de cambios mediante Pull Requests.
 * Revisión del código por otro integrante antes de integrar los cambios.
 
 ### **4.2. Estrategia de ramas**
@@ -88,11 +88,11 @@ Se utilizará una estrategia basada en dos ramas permanentes y ramas temporales 
 
 Ejemplos de ramas:
 
-* `feature/accounts`  
-* `feature/domains`  
-* `feature/tls-checks`  
-* `feature/dashboard`  
-* `feature/notifications`  
+* `feature/accounts`
+* `feature/domains`
+* `feature/tls-checks`
+* `feature/dashboard`
+* `feature/notifications`
 * `feature/scheduled-checks`
 
 Las ramas temporales se crearán cuando sea necesario y se eliminarán después de integrar los cambios.
@@ -101,14 +101,14 @@ Las ramas temporales se crearán cuando sea necesario y se eliminarán después 
 
 El procedimiento habitual será:
 
-1. Obtener la última versión de `develop`.  
-2. Crear una rama para la funcionalidad correspondiente.  
-3. Realizar los cambios necesarios.  
-4. Guardar los cambios mediante commits.  
-5. Subir la rama a GitHub.  
-6. Crear un Pull Request hacia `develop`.  
-7. Solicitar la revisión de otro integrante.  
-8. Ejecutar las pruebas correspondientes.  
+1. Obtener la última versión de `develop`.
+2. Crear una rama para la funcionalidad correspondiente.
+3. Realizar los cambios necesarios.
+4. Guardar los cambios mediante commits.
+5. Subir la rama a GitHub.
+6. Crear un Pull Request hacia `develop`.
+7. Solicitar la revisión de otro integrante.
+8. Ejecutar las pruebas correspondientes.
 9. Integrar los cambios una vez aprobados.
 
 No se realizarán desarrollos directamente sobre `main` ni `develop`.
@@ -117,15 +117,47 @@ Se recomienda proteger ambas ramas para exigir Pull Requests y revisiones antes 
 
 ### **4.4. Convenciones de commits**
 
-Se utilizarán mensajes claros que describan los cambios realizados.
+Se utilizará la convención **Conventional Commits** para mantener un historial de Git uniforme y fácilmente comprensible.
+
+Formato:
+
+```
+tipo(ámbito): descripción del cambio
+```
+
+Los tipos se escribirán en inglés y seguirán las categorías establecidas en la normativa de idioma y comunicación de CertiWatch.
+
+Las descripciones se redactarán en español.
+
+Tipos principales:
+
+* `feat`: nuevas funcionalidades.
+* `fix`: correcciones.
+* `test`: pruebas automatizadas.
+* `docs`: documentación.
+* `refactor`: refactorizaciones.
+* `style`: cambios de formato.
+* `perf`: mejoras de rendimiento.
+* `build`: dependencias y herramientas de construcción.
+* `ci`: integración continua.
+* `chore`: mantenimiento general.
 
 Ejemplos:
 
-* `funcionalidad: añadir modelo de dominios`  
-* `funcionalidad: implementar comprobación TLS`  
-* `correccion: evitar notificaciones duplicadas`  
-* `pruebas: añadir pruebas de validación de dominios`  
-* `documentacion: actualizar documentación de la base de datos`
+```
+feat(domains): añadir modelo de dominios y sus pruebas
+feat(certificates): implementar comprobaciones TLS
+fix(notifications): evitar el envío de avisos duplicados
+test(domains): ampliar las pruebas de validación
+docs: actualizar las decisiones técnicas
+refactor(accounts): simplificar la lógica de autenticación
+```
+
+El ámbito será opcional y se utilizará para identificar la aplicación o área afectada.
+
+La descripción deberá ser breve, clara y redactada en español.
+
+La normativa de idioma y comunicación del proyecto constituye la referencia complementaria de esta convención.
 
 ## **5\. Arquitectura y estructura del proyecto**
 
@@ -242,11 +274,11 @@ Inicialmente se mantendrán los campos proporcionados por `AbstractUser`, sin a�
 
 Se mantendrán seis modelos principales:
 
-1. User  
-2. Domain  
-3. Certificate  
-4. CertificateCheck  
-5. Notification  
+1. User
+2. Domain
+3. Certificate
+4. CertificateCheck
+5. Notification
 6. NotificationConfig
 
 ### **7.1. User**
@@ -261,29 +293,78 @@ Responsable principal: Xiomara.
 
 Representa cada dominio o endpoint que un usuario desea supervisar.
 
-Campos propuestos:
+#### **Campos del modelo**
 
-| Campo | Tipo Django | Descripción |
-| :---- | :---- | :---- |
-| `id` | BigAutoField | Identificador. |
-| `user` | ForeignKey | Usuario propietario. |
-| `hostname` | CharField(253) | Nombre del dominio. |
-| `port` | PositiveIntegerField | Puerto de comprobación. |
-| `is_active` | BooleanField | Estado de supervisión. |
-| `created_at` | DateTimeField | Fecha de registro. |
-| `updated_at` | DateTimeField | Última modificación. |
+| Campo | Tipo Django | Configuración | Descripción |
+| :---- | :---- | :---- | :---- |
+| `id` | BigAutoField | Clave primaria automática | Identificador. |
+| `user` | ForeignKey | Relación con `settings.AUTH_USER_MODEL` | Usuario propietario. |
+| `hostname` | CharField(253) | `DomainNameValidator` | Nombre del dominio. |
+| `port` | PositiveIntegerField | Valor predeterminado 443 | Puerto de comprobación. |
+| `is_active` | BooleanField | Valor predeterminado `True` | Estado de supervisión. |
+| `created_at` | DateTimeField | `auto_now_add=True` | Fecha de registro. |
+| `updated_at` | DateTimeField | `auto_now=True` | Fecha de última modificación. |
 
-Reglas propuestas:
+#### **Reglas del modelo**
 
-* Cada dominio pertenece a un usuario.  
-* Un usuario no podrá registrar dos veces el mismo hostname y puerto.  
-* Dos usuarios diferentes podrán registrar el mismo dominio.  
-* Inicialmente se utilizará el puerto 443\.  
-* El hostname deberá validarse antes de almacenarse.
+1. Cada dominio pertenece a un usuario.
+2. Un usuario no podrá registrar dos veces el mismo hostname y puerto.
+3. Dos usuarios diferentes podrán registrar el mismo hostname y puerto.
+4. El puerto predeterminado será el 443\.
+5. El puerto deberá encontrarse entre 1 y 65535, ambos incluidos.
+6. El hostname tendrá una longitud máxima de 253 caracteres.
+7. El hostname deberá validarse mediante `DomainNameValidator`.
+8. El hostname se normalizará a minúsculas antes de almacenarse.
+9. La representación textual del modelo tendrá el formato `hostname:port`.
 
-Se establecerá una restricción de unicidad compuesta sobre `user`, `hostname` y `port`.
+#### **Normalización del hostname**
 
-Responsable principal: Bryan.
+El modelo implementará la normalización del hostname mediante un método específico.
+
+La normalización se aplicará:
+
+* Durante la ejecución de `save()`, antes de guardar el registro.
+* Durante `clean()`, antes de ejecutar las validaciones del modelo.
+
+De esta manera, los hostnames que únicamente se diferencien por el uso de mayúsculas y minúsculas se almacenarán normalizados.
+
+La normalización no sustituye a la validación del hostname.
+
+**Importante:** Django no ejecuta automáticamente `full_clean()` al llamar a `save()`. Por tanto, las validaciones del modelo deberán ejecutarse explícitamente o mediante los formularios y mecanismos de validación correspondientes.
+
+#### **Restricciones de base de datos**
+
+Se establecerá una restricción de unicidad compuesta sobre:
+
+```
+("user", "hostname", "port")
+```
+
+Nombre de la restricción:
+
+```
+unique_domain_user_hostname_port
+```
+
+Esta restricción garantiza que la base de datos no permita duplicados para un mismo usuario, hostname y puerto, incluso cuando los registros se creen sin pasar por la validación de formularios.
+
+Los validadores del hostname y del rango de puertos son validaciones del modelo. No deben confundirse con restricciones `CHECK` de PostgreSQL.
+
+#### **Puerto de comprobación y seguridad**
+
+El puerto predeterminado será 443, correspondiente al servicio HTTPS habitual.
+
+El modelo admitirá valores entre 1 y 65535 para permitir la configuración de distintos endpoints.
+
+Esta capacidad del modelo no implica que todos los puertos estén autorizados para realizar comprobaciones TLS.
+
+La política de seguridad de las conexiones deberá establecer las restricciones correspondientes. Inicialmente, se mantendrá el puerto 443 como puerto autorizado para las comprobaciones, salvo que una decisión técnica posterior justifique y documente otra configuración.
+
+#### **Responsable principal**
+
+Bryan Fabricio Paucar Alvarado.
+
+&nbsp;
 
 ### **7.3. Certificate**
 
@@ -357,15 +438,15 @@ Campos propuestos:
 
 Tipos de notificación propuestos:
 
-* `30_days`  
-* `15_days`  
-* `7_days`  
+* `30_days`
+* `15_days`
+* `7_days`
 * `expired`
 
 Estados del envío:
 
-* `pending`  
-* `sent`  
+* `pending`
+* `sent`
 * `failed`
 
 Se establecerá una restricción de unicidad para evitar avisos duplicados del mismo tipo, destinatario, dominio y certificado.
@@ -418,9 +499,9 @@ Se proponen las siguientes relaciones:
 
 Consideraciones:
 
-* `CertificateCheck` estará relacionado directamente con `Domain`, no con `Certificate`, para conservar el historial aunque cambie el certificado.  
-* `Certificate` representará únicamente el certificado actual.  
-* `Notification` permitirá identificar la comprobación que originó el aviso.  
+* `CertificateCheck` estará relacionado directamente con `Domain`, no con `Certificate`, para conservar el historial aunque cambie el certificado.
+* `Certificate` representará únicamente el certificado actual.
+* `Notification` permitirá identificar la comprobación que originó el aviso.
 * Las consultas y modificaciones deberán respetar siempre la propiedad de los datos de cada usuario.
 
 ## **9\. Estados y clasificación de certificados**
@@ -474,16 +555,16 @@ La funcionalidad de comprobación TLS deberá incorporar controles para impedir 
 
 Se proponen las siguientes medidas:
 
-1. Validación del hostname introducido.  
-2. Restricción inicial del puerto de comprobación al 443\.  
-3. Resolución DNS del hostname.  
-4. Validación de todas las direcciones IP obtenidas.  
-5. Bloqueo de direcciones privadas, loopback, link-local, multicast, reservadas y no especificadas.  
-6. Control de direcciones IPv4 e IPv6.  
-7. Prevención de ataques DNS rebinding.  
-8. Conexión a la IP previamente validada, sin realizar una nueva resolución DNS no controlada.  
-9. Uso del hostname original para SNI y validación del certificado.  
-10. Establecimiento de tiempos máximos de conexión.  
+1. Validación del hostname introducido.
+2. Restricción inicial del puerto de comprobación al 443\.
+3. Resolución DNS del hostname.
+4. Validación de todas las direcciones IP obtenidas.
+5. Bloqueo de direcciones privadas, loopback, link-local, multicast, reservadas y no especificadas.
+6. Control de direcciones IPv4 e IPv6.
+7. Prevención de ataques DNS rebinding.
+8. Conexión a la IP previamente validada, sin realizar una nueva resolución DNS no controlada.
+9. Uso del hostname original para SNI y validación del certificado.
+10. Establecimiento de tiempos máximos de conexión.
 11. Limitación de solicitudes de comprobación.
 
 Las comprobaciones manuales y automáticas utilizarán el mismo servicio centralizado de conexión segura.
@@ -504,12 +585,12 @@ Las decisiones sobre modelos, relaciones y contratos entre módulos serán compa
 
 Todos los integrantes participarán en:
 
-* Configuración inicial.  
-* Revisión del modelo de datos.  
-* Integración de funcionalidades.  
-* Revisión de código.  
-* Pruebas de integración y E2E.  
-* Documentación.  
+* Configuración inicial.
+* Revisión del modelo de datos.
+* Integración de funcionalidades.
+* Revisión de código.
+* Pruebas de integración y E2E.
+* Documentación.
 * Despliegue.
 
 ## **13\. Estrategia de pruebas**
@@ -522,13 +603,13 @@ Pytest y pytest-django.
 
 Se probarán:
 
-* Modelos y relaciones.  
-* Validación de dominios.  
-* Comprobaciones TLS.  
-* Clasificación de certificados.  
-* Cálculo de días restantes.  
-* Generación de notificaciones.  
-* Prevención de duplicados.  
+* Modelos y relaciones.
+* Validación de dominios.
+* Comprobaciones TLS.
+* Clasificación de certificados.
+* Cálculo de días restantes.
+* Generación de notificaciones.
+* Prevención de duplicados.
 * Protección de los datos de los usuarios.
 
 ### **13.2. Frontend**
@@ -537,10 +618,10 @@ Vitest.
 
 Se probarán:
 
-* Funciones auxiliares.  
-* Validaciones de formularios.  
-* Formato de fechas.  
-* Filtros.  
+* Funciones auxiliares.
+* Validaciones de formularios.
+* Formato de fechas.
+* Filtros.
 * Cálculos y elementos de interfaz implementados en JavaScript.
 
 ### **13.3. End-to-End**
@@ -549,12 +630,12 @@ Playwright.
 
 Se probarán los flujos principales:
 
-* Registro.  
-* Inicio y cierre de sesión.  
-* Registro de dominios.  
-* Solicitud de comprobaciones.  
-* Consulta de resultados.  
-* Consulta del historial.  
+* Registro.
+* Inicio y cierre de sesión.
+* Registro de dominios.
+* Solicitud de comprobaciones.
+* Consulta de resultados.
+* Consulta del historial.
 * Configuración de notificaciones.
 
 Las pruebas que dependan de conexiones TLS externas o correo electrónico utilizarán mecanismos controlados para evitar dependencias de servicios externos inestables.
@@ -567,10 +648,10 @@ La aplicación se desplegará en Render.
 
 Se utilizarán variables de entorno para configurar:
 
-* Clave secreta de Django.  
-* Modo DEBUG.  
-* Credenciales de PostgreSQL.  
-* Configuración SMTP.  
+* Clave secreta de Django.
+* Modo DEBUG.
+* Credenciales de PostgreSQL.
+* Configuración SMTP.
 * Parámetros necesarios para producción.
 
 El repositorio incluirá un fichero `.env.example` sin secretos reales.
@@ -598,16 +679,16 @@ El `README.md` incluirá una descripción del proyecto, tecnologías utilizadas 
 
 Las propuestas anteriores constituyen la base técnica recomendada, pero algunos aspectos deberán concretarse antes de su implementación definitiva:
 
-* Confirmación de las tecnologías y herramientas por parte de los tres integrantes.  
-* Confirmación del modelo personalizado de usuario.  
-* Validación del modelo de datos y sus relaciones.  
-* Definición de los campos definitivos.  
-* Decisión sobre la conservación de certificados históricos.  
-* Definición del comportamiento cuando una comprobación falla.  
-* Confirmación de la política de notificaciones.  
-* Definición de la frecuencia de comprobaciones automáticas.  
-* Elección del mecanismo de tareas programadas.  
-* Definición de la política de conservación del historial.  
+* Confirmación de las tecnologías y herramientas por parte de los tres integrantes.
+* Confirmación del modelo personalizado de usuario.
+* Validación del modelo de datos y sus relaciones.
+* Definición de los campos definitivos.
+* Decisión sobre la conservación de certificados históricos.
+* Definición del comportamiento cuando una comprobación falla.
+* Confirmación de la política de notificaciones.
+* Definición de la frecuencia de comprobaciones automáticas.
+* Elección del mecanismo de tareas programadas.
+* Definición de la política de conservación del historial.
 * Configuración final de seguridad y despliegue.
 
 Los cambios que afecten a los modelos o a las relaciones deberán comunicarse y revisarse entre los tres integrantes antes de integrarse.
