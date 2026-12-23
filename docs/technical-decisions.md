@@ -192,7 +192,7 @@ Los tipos se escribirán en inglés y las descripciones en español.
 Tipos principales:
 
 * `feat`: nuevas funcionalidades.  
-* `fix`: correcciones.  
+* `fix`: correcciones de errores.  
 * `test`: pruebas automatizadas.  
 * `docs`: documentación.  
 * `refactor`: refactorizaciones.  
@@ -491,7 +491,7 @@ Los registros históricos serán independientes del modelo `Certificate`, de man
 
 1. Cada comprobación pertenecerá directamente a un dominio.  
 2. Cada intento generará un nuevo registro histórico.  
-3. El resultado de la comprobación se almacenará en `status`.  
+3. El resultado del intento se almacenará en `status`.  
 4. El estado del certificado detectado durante ese intento se almacenará en `certificate_status`, cuando pueda determinarse.  
 5. Los datos del certificado serán opcionales porque una comprobación puede fallar antes de obtenerlos.  
 6. El campo `error_message` conservará información sobre los errores producidos.  
@@ -613,15 +613,15 @@ El estado de un certificado describe la situación conocida del certificado, mie
 | :---- | :---- | :---- |
 | Válido | `valid` | Certificado válido con más de 30 días restantes. |
 | Próximo a caducar | `expiring` | Certificado válido con 30 días o menos restantes. |
-| Caducado | `expired` | Certificado cuya fecha de caducidad ya ha pasado. |
-| No válido | `invalid` | Certificado que no supera la validación TLS por otro motivo. |
+| Caducado | `expired` | Certificado cuya fecha de caducidad ya ha pasado y cuya caducidad se ha podido determinar de forma fiable. |
+| No válido | `invalid` | Certificado que no supera la validación TLS por un motivo distinto de la caducidad. |
 | Desconocido | `unknown` | Existe información insuficiente para determinar el estado del certificado. |
 
 Criterios de clasificación:
 
 * `valid`: el certificado ha superado la validación correspondiente y quedan más de 30 días hasta su caducidad.  
 * `expiring`: el certificado ha superado la validación correspondiente y quedan 30 días o menos hasta su caducidad, siempre que todavía no haya caducado.  
-* `expired`: la fecha y hora de caducidad del certificado ya han pasado.  
+* `expired`: la fecha y hora de caducidad del certificado ya han pasado y se dispone de información suficiente para atribuir esa caducidad al certificado correspondiente.  
 * `invalid`: el certificado presenta un problema de validación TLS distinto de la caducidad.  
 * `unknown`: no existe información suficiente para determinar el estado.
 
@@ -629,16 +629,30 @@ Los estados se almacenarán en el campo `Certificate.status`.
 
 En el historial de comprobaciones se conservará el estado detectado en cada intento mediante `CertificateCheck.certificate_status`, cuando exista información suficiente para determinarlo.
 
+**Criterio especial para certificados caducados durante el handshake TLS:**
+
+La conexión TLS se realizará siempre con la verificación de certificados habilitada.
+
+Cuando el handshake falle porque Python detecte un error de caducidad, puede que el error corresponda al certificado final del servidor o a un certificado intermedio de la cadena de confianza.
+
+Si la información disponible no permite identificar de forma fiable qué certificado de la cadena ha caducado, no se asignará automáticamente el estado `expired` al certificado del dominio.
+
+En ese caso, el intento se registrará como `check_error`, con `certificate_status=None`, y no se modificará el certificado actual almacenado.
+
+No se deshabilitará la verificación TLS para obtener información de un certificado que haya provocado un fallo de validación.
+
 ### **9.2. Resultados de las comprobaciones**
 
 | Resultado | Valor interno | Significado |
 | :---- | :---- | :---- |
 | Correcta | `success` | Comprobación realizada correctamente. |
-| Error de conexión | `connection_error` | No se pudo establecer la conexión. |
-| Error de validación | `validation_error` | Falló la validación TLS por un motivo distinto de la caducidad. |
-| Error de comprobación | `check_error` | Se produjo otro error durante el proceso. |
+| Error de conexión | `connection_error` | No se pudo resolver el dominio o establecer la conexión TCP. |
+| Error de validación | `validation_error` | Falló la validación TLS por un motivo de confianza o identidad distinto de la caducidad. |
+| Error de comprobación | `check_error` | Se produjo un error interno, inesperado o una situación que no permite determinar con seguridad el estado del certificado. |
 
 El resultado de cada intento se almacenará en el campo `CertificateCheck.status`.
+
+Los valores anteriores se mantendrán como opciones controladas (`choices`) de Django. No se añadirán nuevos estados sin una decisión técnica documentada.
 
 ### **9.3. Comportamiento ante errores**
 
@@ -654,6 +668,48 @@ Se aplicarán los siguientes criterios:
 6. Un error de comprobación no sobrescribirá los datos del último certificado conocido.  
 7. Una comprobación satisfactoria actualizará la información del certificado actual y conservará el estado conocido más reciente.  
 8. El historial permitirá distinguir entre el último intento realizado y la última información válida obtenida del certificado.
+
+#### **Clasificación de errores del servicio TLS**
+
+El servicio centralizado utilizará los siguientes criterios:
+
+| Situación | `CertificateCheck.status` | `certificate_status` |
+| :---- | :---- | :---- |
+| Error de resolución DNS o de conexión TCP | `connection_error` | `None` |
+| Error de validación TLS distinto de caducidad, como hostname incorrecto o cadena no confiable | `validation_error` | `invalid` |
+| Error de caducidad durante el handshake cuando no pueda identificarse con fiabilidad el certificado afectado | `check_error` | `None` |
+| Error interno, inesperado o fallo al procesar datos del certificado | `check_error` | `None` |
+| Comprobación TLS satisfactoria | `success` | Estado calculado del certificado |
+
+Los errores deberán almacenarse mediante mensajes descriptivos y controlados, sin exponer información sensible del entorno, credenciales ni datos internos innecesarios.
+
+#### **Persistencia de los resultados**
+
+La operación de red se realizará fuera de las transacciones de escritura de la base de datos.
+
+Una vez finalizada la comprobación, el servicio persistirá el resultado y su historial mediante una transacción de base de datos.
+
+Cada intento admitido por el servicio generará un registro histórico, también cuando se produzca un error.
+
+Si la comprobación es satisfactoria y los datos del certificado están completos y pueden representarse conforme a los campos del modelo, se creará o actualizará el registro `Certificate`.
+
+Si la comprobación falla, no se modificará el registro `Certificate` existente.
+
+Si la persistencia en la base de datos falla, el error se propagará. No se considerará que el historial ha quedado guardado cuando la operación de escritura no haya terminado correctamente.
+
+#### **Protección frente a comprobaciones concurrentes**
+
+El servicio deberá impedir que una comprobación iniciada anteriormente sobrescriba el resultado de otra comprobación más reciente.
+
+Para ello:
+
+* Se registrará el instante de inicio de cada comprobación.  
+* Las operaciones de red no mantendrán bloqueada una transacción de base de datos.  
+* La persistencia se realizará dentro de una transacción atómica.  
+* Se bloqueará la fila del dominio durante la actualización de los registros.  
+* Antes de actualizar `Certificate`, se comprobará que el resultado no sea anterior a la información satisfactoria ya almacenada.
+
+El historial conservará todos los intentos, aunque una comprobación antigua no pueda actualizar el certificado actual por existir un resultado posterior.
 
 Los estados y resultados se implementarán mediante opciones controladas (`choices`) de Django para mantener valores consistentes.
 
@@ -684,25 +740,153 @@ La generación y el envío de avisos deberán respetar:
 * La huella digital del certificado.  
 * La prevención de notificaciones duplicadas.
 
+Los avisos de caducidad solo se generarán cuando el estado `expired` se haya podido determinar de forma fiable. Un error de conexión o un fallo de validación TLS no se interpretará automáticamente como caducidad.
+
 ## **11\. Seguridad y prevención de SSRF**
 
 La funcionalidad de comprobación TLS incorporará controles para impedir que los usuarios utilicen CertiWatch para conectarse a redes privadas o servicios internos.
 
-Se aplicarán las siguientes medidas:
+La protección se implementará en el servicio de comprobación, no únicamente en los formularios o en la interfaz.
 
-1. Validación del hostname introducido.  
-2. Restricción inicial del puerto de comprobación al 443\.  
-3. Resolución DNS del hostname.  
-4. Validación de todas las direcciones IP obtenidas.  
-5. Bloqueo de direcciones privadas, loopback, link-local, multicast, reservadas y no especificadas.  
-6. Control de direcciones IPv4 e IPv6.  
-7. Prevención de ataques DNS rebinding.  
-8. Conexión a la IP previamente validada, sin realizar una nueva resolución DNS no controlada.  
-9. Uso del hostname original para SNI y validación del certificado.  
-10. Establecimiento de tiempos máximos de conexión.  
-11. Limitación de solicitudes de comprobación.
+### **11.1. Validación del dominio y del puerto**
+
+Antes de realizar cualquier operación DNS o conexión de red:
+
+1. Se comprobará que el objeto `Domain` existe y corresponde a un registro persistido.  
+2. Se validará expresamente el hostname, sin confiar exclusivamente en que el modelo lo haya validado.  
+3. Se normalizará el hostname para su uso en la comprobación.  
+4. Se comprobará que el puerto sea exactamente 443\.  
+5. Si el puerto no es 443, se rechazará la comprobación antes de realizar consultas DNS o conexiones.
+
+El modelo `Domain` podrá almacenar puertos entre 1 y 65535, pero el servicio TLS inicial solo permitirá el puerto 443\.
+
+### **11.2. Resolución DNS y validación de direcciones IP**
+
+El servicio resolverá el hostname mediante las funciones estándar de Python, admitiendo direcciones IPv4 e IPv6.
+
+Se aplicarán las siguientes reglas:
+
+1. Se obtendrán las direcciones asociadas al hostname mediante `socket.getaddrinfo()`.  
+2. Se analizarán todas las direcciones devueltas, no solamente la primera.  
+3. Se bloquearán las direcciones privadas, loopback, link-local, multicast, reservadas, no especificadas y cualquier otra dirección que no sea globalmente enrutable.  
+4. Se comprobarán también las direcciones IPv4 representadas como direcciones IPv4 mapeadas en IPv6.  
+5. Se rechazarán las direcciones que no puedan analizarse o validarse correctamente.  
+6. Si una respuesta DNS contiene al menos una dirección prohibida, se rechazará la comprobación completa.  
+7. Se eliminarán las direcciones duplicadas antes de iniciar las conexiones.  
+8. No se permitirá que una dirección obtenida posteriormente sustituya a una dirección previamente validada sin repetir el proceso completo de validación.
+
+La política será conservadora: no se intentará conectar a una dirección pública de una respuesta DNS cuando otra dirección de la misma respuesta haya resultado prohibida.
+
+### **11.3. Prevención de DNS rebinding**
+
+Una vez obtenidas y validadas las direcciones IP:
+
+* El servicio conectará directamente a una de las direcciones numéricas previamente validadas.  
+* No volverá a resolver el hostname para establecer la conexión.  
+* No utilizará una función de conexión que pueda resolver de nuevo el hostname de forma implícita.  
+* Se conservará el hostname original para la identificación TLS.
+
+Esta separación entre resolución, validación y conexión evita que un cambio de respuesta DNS entre la validación y la conexión permita alcanzar una dirección no autorizada.
+
+### **11.4. Conexión TLS y validación del certificado**
+
+Las conexiones utilizarán exclusivamente las bibliotecas estándar de Python:
+
+* `socket`  
+* `ssl`
+
+Se utilizará `ssl.create_default_context()` para crear un contexto TLS con la verificación de certificados habilitada.
+
+La validación de certificados no se deshabilitará bajo ninguna circunstancia.
+
+Se aplicarán los siguientes criterios:
+
+1. La conexión TCP se establecerá directamente contra la IP validada.  
+2. El puerto utilizado será 443\.  
+3. El handshake TLS se realizará con el contexto de verificación predeterminado.  
+4. Se utilizará el hostname original mediante `server_hostname` para enviar SNI.  
+5. La validación de identidad del certificado se realizará contra el hostname original.  
+6. No se utilizará `CERT_NONE`.  
+7. No se desactivará la comprobación del hostname.  
+8. No se utilizará una conexión TLS sin verificación para recuperar certificados rechazados.
+
+La IP se utilizará exclusivamente como destino de conexión. El hostname continuará siendo la identidad del servidor durante la negociación TLS.
+
+### **11.5. Tratamiento de múltiples direcciones DNS**
+
+Cuando el hostname tenga varias direcciones IP válidas y globalmente enrutable:
+
+1. Se probarán las direcciones validadas en el orden obtenido, sin duplicados.  
+2. Si se produce un error de conexión TCP, se podrá continuar con la siguiente dirección.  
+3. Si una dirección permite establecer una conexión TLS correctamente, se utilizará el resultado obtenido.  
+4. Si se produce un error de validación TLS, se detendrá la comprobación y no se intentará ocultar ese error probando otra dirección.  
+5. Si todas las direcciones terminan con errores de conexión, se registrará `connection_error`.  
+6. Se generará un único resultado histórico por cada invocación del servicio, no un registro independiente por cada dirección IP intentada.
+
+Una respuesta DNS que contenga una dirección prohibida provocará el rechazo completo antes de iniciar cualquier conexión.
+
+### **11.6. Timeouts y limitación de recursos**
+
+Se establecerán tiempos máximos para:
+
+* La conexión TCP.  
+* La negociación TLS (handshake).
+
+Los límites se aplicarán de forma explícita para evitar conexiones indefinidas.
+
+La resolución DNS mediante `socket.getaddrinfo()` puede bloquear durante un tiempo que no queda limitado por el timeout aplicado posteriormente al socket TCP.
+
+Por tanto:
+
+* No se afirmará que el timeout de conexión limita también la resolución DNS.  
+* Se documentará esta limitación del resolver del sistema.  
+* Se mantendrán medidas de control de salida de red en el entorno de ejecución cuando estén disponibles.  
+* Se evitará realizar operaciones de red innecesarias.  
+* Se aplicarán mecanismos de limitación de frecuencia de comprobaciones para reducir el consumo de recursos y el abuso del servicio.
+
+### **11.7. Extracción y tratamiento de datos del certificado**
+
+Los datos del certificado solo se procesarán después de un handshake TLS satisfactorio.
+
+Se obtendrán:
+
+* Nombre común (`common_name`).  
+* Emisor (`issuer`).  
+* Fecha de inicio de validez (`valid_from`).  
+* Fecha de caducidad (`valid_until`).  
+* Huella digital SHA-256 (`fingerprint`).
+
+La huella digital se calculará sobre la representación DER del certificado mediante `hashlib.sha256()` y se almacenará en formato hexadecimal.
+
+Las fechas se convertirán a valores conscientes de zona horaria y se normalizarán a UTC.
+
+No se inventarán atributos que no estén presentes en el certificado.
+
+Si falta un dato obligatorio para representar el certificado actual, o un valor supera la capacidad del campo correspondiente del modelo:
+
+* No se truncará silenciosamente.  
+* No se inventará un valor alternativo.  
+* Se registrará el intento como `check_error`.  
+* No se actualizará el certificado actual.  
+* Se conservará el error de forma controlada en el historial.
+
+### **11.8. Servicio único de comprobación**
 
 Las comprobaciones manuales y automáticas utilizarán el mismo servicio centralizado de conexión segura.
+
+El servicio será responsable de:
+
+* Validar el dominio y el puerto.  
+* Resolver y validar las direcciones IP.  
+* Prevenir DNS rebinding.  
+* Establecer conexiones directas a IP previamente validadas.  
+* Realizar el handshake TLS con verificación obligatoria.  
+* Extraer los datos del certificado.  
+* Clasificar su estado.  
+* Registrar el resultado histórico.  
+* Actualizar el certificado actual únicamente cuando corresponda.
+
+No se duplicará la lógica de conexión TLS en vistas, formularios, tareas automáticas u otros módulos.
 
 Se tomará como referencia la guía de prevención SSRF de OWASP.
 
@@ -759,6 +943,35 @@ Se probarán:
 * Generación de notificaciones.  
 * Prevención de duplicados.  
 * Protección de los datos de los usuarios.
+
+Las pruebas del servicio TLS deberán utilizar mocks y mecanismos controlados para no depender de conexiones reales a Internet ni de certificados externos inestables.
+
+Se comprobarán, como mínimo, los siguientes escenarios:
+
+* Rechazo de dominios o hostnames inválidos.  
+* Rechazo de puertos distintos de 443 antes de realizar operaciones DNS.  
+* Resolución DNS de direcciones IPv4 e IPv6.  
+* Rechazo de direcciones privadas, loopback, link-local, multicast, reservadas y no especificadas.  
+* Tratamiento de direcciones IPv4 mapeadas en IPv6.  
+* Rechazo de respuestas DNS que contengan direcciones prohibidas.  
+* Eliminación de direcciones duplicadas.  
+* Conexión directa a las IP previamente validadas.  
+* Conservación del hostname original para SNI y validación TLS.  
+* Verificación TLS obligatoria.  
+* Aplicación de timeouts de conexión y handshake.  
+* Continuación ante errores de conexión y detención ante errores de validación TLS.  
+* Clasificación correcta de los errores.  
+* Tratamiento conservador de errores de caducidad durante el handshake.  
+* Extracción de los datos del certificado.  
+* Cálculo de la huella SHA-256.  
+* Normalización de fechas a UTC.  
+* Clasificación de certificados válidos, próximos a caducar y caducados.  
+* Registro histórico de todos los intentos.  
+* Actualización del certificado actual únicamente tras una comprobación satisfactoria.  
+* Conservación del certificado actual ante comprobaciones fallidas.  
+* Protección frente a resultados concurrentes que puedan sobrescribir información más reciente.
+
+No se utilizarán certificados reales ni conexiones externas como requisito para superar las pruebas automatizadas.
 
 ### **13.2. Frontend**
 
@@ -928,21 +1141,34 @@ ChatGPT mantendrá esta distinción y determinará los pasos necesarios para com
 | Historial | Modelo CertificateCheck, relacionado directamente con Domain. |
 | Notificaciones | Modelo Notification. |
 | Configuración de avisos | Modelo NotificationConfig. |
-| Estados del certificado | valid, expiring, expired, invalid, unknown. |
-| Resultados de comprobación | success, connection\_error, validation\_error, check\_error. |
+| Estados del certificado | `valid`, `expiring`, `expired`, `invalid`, `unknown`. |
+| Resultados de comprobación | `success`, `connection_error`, `validation_error`, `check_error`. |
 | Actualización del certificado | Una comprobación satisfactoria actualiza el certificado actual; un fallo no sobrescribe la última información conocida. |
 | Historial de comprobaciones | Cada intento genera un registro independiente. |
 | Puerto inicial | 443\. |
+| Servicio TLS | Servicio centralizado para comprobaciones manuales y automáticas. |
+| Validación TLS | Verificación de cadena e identidad siempre habilitada. |
+| SNI | Se utiliza el hostname original, incluso cuando la conexión se realiza directamente a una IP. |
+| Seguridad SSRF | Validación del hostname, DNS e IP, bloqueo de direcciones no globales y prevención de DNS rebinding. |
+| Direcciones DNS | Se validan todas las direcciones; si alguna está prohibida, se rechaza la comprobación completa. |
+| Conexión | Se conecta directamente a una IP previamente validada. |
+| Errores de conexión | Se registran como `connection_error`; no implican que el certificado esté caducado. |
+| Caducidad durante handshake | Si no se puede identificar con fiabilidad el certificado caducado, se registra `check_error` y no se atribuye `expired`. |
+| Concurrencia | Una comprobación antigua no puede sobrescribir información satisfactoria más reciente. |
+| Timeouts | Límites explícitos para conexión y handshake; se documenta la limitación del resolver DNS del sistema. |
+| Extracción de certificado | Datos obtenidos únicamente tras un handshake satisfactorio. |
+| Huella digital | SHA-256 del certificado DER, en hexadecimal. |
+| Fechas | Valores conscientes de zona horaria y normalizados a UTC. |
+| Notificaciones | Avisos automáticos por correo electrónico. |
+| Umbrales de notificación | 30, 15, 7 y 0 días. |
 | Dirección técnica | ChatGPT. |
 | Asistente de programación | GitHub Copilot. |
 | Editor | Visual Studio Code y PyCharm. |
 | Repositorio | GitHub. |
-| Estrategia de ramas | main \+ develop \+ feature \+ fix \+ docs. |
+| Estrategia de ramas | `main` \+ `develop` \+ `feature` \+ `fix` \+ `docs`. |
 | Integración | Pull Requests. |
-| Testing | Pytest \+ Vitest \+ Playwright. |
+| Testing | Pytest \+ pytest-django \+ Vitest \+ Playwright. |
 | Despliegue | Render. |
-| Seguridad | Validación de hostname, DNS e IP y prevención SSRF. |
-| Notificaciones | Avisos automáticos por correo electrónico. |
 
 ---
 
