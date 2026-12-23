@@ -16,9 +16,13 @@ Su finalidad es definir una arquitectura común, establecer los criterios de imp
 
 Recoge las tecnologías, herramientas, estructura del proyecto, modelos de datos, relaciones, reglas de negocio, medidas de seguridad y procedimientos técnicos que deberán respetarse durante el desarrollo.
 
-Este documento constituye la referencia técnica principal para la implementación de CertiWatch.
+Este documento constituye la referencia técnica principal para la implementación de CertiWatch y desarrolla técnicamente los criterios de dirección establecidos en el documento de criterios de dirección técnica y gestión del desarrollo.
 
-Todas las funcionalidades deberán desarrollarse siguiendo las decisiones aquí establecidas. Cualquier modificación técnica deberá estar justificada y reflejarse en la documentación correspondiente.
+Todas las funcionalidades deberán desarrollarse siguiendo las decisiones aquí establecidas.
+
+Las cuestiones técnicas serán analizadas y resueltas por ChatGPT, que asumirá la dirección técnica del proyecto. No se trasladará al equipo la responsabilidad de investigar, comparar o elegir soluciones de programación que correspondan a esa dirección técnica.
+
+Cualquier modificación técnica deberá estar justificada, ser coherente con los requisitos del proyecto y reflejarse en la documentación correspondiente antes de su implementación cuando afecte a la arquitectura, los modelos, las relaciones, la seguridad o los contratos entre módulos.
 
 ## **2\. Stack tecnológico**
 
@@ -38,19 +42,52 @@ CertiWatch utilizará las siguientes tecnologías:
 | Tests frontend | Vitest |
 | Tests E2E | Playwright |
 | Control de versiones | Git \+ GitHub |
-| Editor de código | Visual Studio Code (Fred y Xiomara), PyCharm (Bryan) |
-| Asistente de programación IA | GitHub Copilot |
+| Editor de código | Visual Studio Code y PyCharm |
+| Asistente de programación | GitHub Copilot |
+| Dirección técnica y análisis | ChatGPT |
 | Despliegue | Render |
 
 La aplicación utilizará una arquitectura monolítica basada en Django. El backend y la generación de páginas HTML estarán integrados en el mismo proyecto.
 
 No se utilizará React ni se desarrollará una API REST independiente en la primera versión.
 
+La incorporación de nuevas tecnologías solo se realizará cuando exista una necesidad técnica justificada y se haya documentado la decisión correspondiente.
+
 ## **3\. Herramientas de desarrollo y Vibe Coding**
 
-Se utilizará GitHub Copilot como asistente de programación con IA.
+El desarrollo utilizará ChatGPT y GitHub Copilot con funciones diferenciadas.
 
-La inteligencia artificial se utilizará como apoyo para:
+### **3.1. ChatGPT: dirección técnica**
+
+ChatGPT será responsable de dirigir técnicamente el desarrollo.
+
+Sus responsabilidades incluyen:
+
+* Analizar los requisitos y la documentación existente.  
+* Investigar las alternativas técnicas cuando sea necesario.  
+* Diseñar y revisar la arquitectura.  
+* Definir los modelos, campos, relaciones y reglas de negocio.  
+* Establecer los contratos entre aplicaciones.  
+* Seleccionar las soluciones de implementación.  
+* Definir los criterios de seguridad.  
+* Diseñar la estrategia de pruebas.  
+* Analizar errores y determinar sus soluciones.  
+* Revisar la coherencia entre el código y la documentación.  
+* Determinar las modificaciones necesarias.  
+* Preparar las instrucciones de implementación.  
+* Mantener actualizadas las decisiones técnicas.
+
+ChatGPT tomará directamente las decisiones técnicas que estén dentro del alcance y los requisitos establecidos para CertiWatch.
+
+No solicitará al equipo que elija entre alternativas técnicas cuando pueda realizar el análisis y determinar la solución adecuada.
+
+Si existe una limitación real que impide tomar una decisión —por ejemplo, falta de acceso a un entorno, información no disponible o una contradicción con un requisito funcional— identificará exactamente qué información o actuación resulta imprescindible.
+
+### **3.2. GitHub Copilot: asistencia de programación**
+
+GitHub Copilot se utilizará como herramienta de programación para ejecutar las tareas definidas por la dirección técnica.
+
+Podrá utilizarse para:
 
 * Generar código y estructuras iniciales.  
 * Implementar funcionalidades.  
@@ -58,15 +95,28 @@ La inteligencia artificial se utilizará como apoyo para:
 * Detectar y resolver errores.  
 * Refactorizar código.  
 * Analizar código existente.  
-* Elaborar documentación técnica.
+* Elaborar documentación técnica.  
+* Aplicar cambios en los archivos del proyecto.
 
-El código generado deberá comprenderse, revisarse y probarse antes de integrarse.
+Copilot deberá respetar las instrucciones, decisiones técnicas y límites de alcance establecidos.
 
-El desarrollo se realizará mediante tareas concretas y progresivas, utilizando instrucciones específicas para evitar modificaciones fuera del alcance autorizado.
+No sustituirá la dirección técnica de ChatGPT ni decidirá unilateralmente cambios de arquitectura, modelos, relaciones, contratos entre aplicaciones o criterios de seguridad.
 
-Se utilizarán prompts específicos, se dividirán las funcionalidades en tareas pequeñas y se documentarán los prompts y las decisiones técnicas relevantes en `docs/ai-development.md`.
+Cuando detecte un posible problema o una alternativa técnica, deberá comunicarlo para que se analice y se determine la solución correspondiente.
 
-La dirección técnica establecerá los criterios de arquitectura, implementación e integración. Los integrantes desarrollarán las funcionalidades asignadas siguiendo esos criterios.
+### **3.3. Procedimiento de desarrollo**
+
+El desarrollo se organizará mediante tareas concretas y progresivas.
+
+ChatGPT determinará qué debe realizarse, por qué, en qué archivos, con qué criterios y cómo comprobar el resultado.
+
+Las instrucciones dirigidas a Copilot deberán ser suficientemente específicas para evitar modificaciones fuera del alcance previsto.
+
+Se utilizarán prompts específicos y se documentarán los prompts y las decisiones de desarrollo relevantes en `docs/ai-development.md`.
+
+El código generado deberá revisarse y probarse antes de integrarse.
+
+La revisión técnica de la solución corresponderá a ChatGPT. El equipo colaborará en la implementación y facilitará los resultados de las pruebas que requieran ejecución en sus entornos.
 
 ## **4\. Organización del repositorio GitHub**
 
@@ -113,17 +163,19 @@ El procedimiento de integración será:
 
 1. Obtener la última versión de `develop`.  
 2. Crear una rama para la tarea correspondiente.  
-3. Realizar exclusivamente los cambios autorizados.  
+3. Realizar exclusivamente los cambios definidos para esa tarea.  
 4. Guardar los cambios mediante commits.  
 5. Subir la rama a GitHub.  
 6. Crear un Pull Request hacia `develop`.  
-7. Realizar la revisión correspondiente.  
+7. Realizar la revisión técnica correspondiente.  
 8. Ejecutar las pruebas necesarias.  
 9. Integrar los cambios cuando se cumplan los criterios establecidos.
 
 No se realizarán desarrollos directamente sobre `main` ni `develop`.
 
 Las ramas permanentes estarán protegidas para evitar modificaciones directas y mantener un historial de integración controlado.
+
+ChatGPT determinará el procedimiento de integración y los criterios técnicos que deben cumplirse. Copilot podrá ayudar a preparar los cambios, pero no decidirá por su cuenta cuándo una modificación de arquitectura o funcionalidad debe integrarse.
 
 ### **4.4. Convenciones de commits**
 
@@ -255,6 +307,8 @@ certiwatch/
 
 El fichero `package.json` gestionará las dependencias JavaScript y Vitest, sin introducir Node.js como backend.
 
+La estructura podrá evolucionar cuando existan necesidades justificadas. Cualquier cambio que afecte a la organización general deberá quedar documentado.
+
 ## **6\. Modelo de usuario**
 
 Se utilizará un modelo de usuario personalizado heredando de `AbstractUser`, manteniendo el sistema de autenticación integrado de Django.
@@ -291,13 +345,17 @@ CertiWatch utilizará seis modelos principales:
 5. `Notification`  
 6. `NotificationConfig`
 
+Los modelos, campos y relaciones definidos en este documento constituyen el diseño técnico de referencia.
+
+ChatGPT será responsable de revisar su coherencia y determinar las modificaciones que sean necesarias antes de implementarlas.
+
 ### **7.1. User**
 
 Representa a los usuarios registrados.
 
 Se utilizará el modelo personalizado basado en `AbstractUser`.
 
-Responsable de implementación: Xiomara.
+La autenticación y gestión de usuarios se realizará mediante los mecanismos integrados de Django.
 
 ### **7.2. Domain**
 
@@ -370,8 +428,6 @@ Esta capacidad del modelo no implica que todos los puertos estén autorizados pa
 
 Inicialmente, las comprobaciones utilizarán el puerto 443 como puerto autorizado. Cualquier ampliación de esta política deberá quedar definida y documentada antes de su implementación.
 
-Responsable de implementación: Bryan.
-
 ### **7.3. Certificate**
 
 Representa la información del certificado actualmente detectado para un dominio.
@@ -406,8 +462,6 @@ Cada dominio podrá tener como máximo un registro de certificado actual. Este r
 La ausencia de un registro `Certificate` asociado a un dominio representa que todavía no se dispone de información de un certificado actual almacenada.
 
 El estado `unknown` se utilizará cuando exista un registro cuyo estado no pueda determinarse con la información disponible. No sustituye a la ausencia de un registro de certificado.
-
-Responsable de implementación: Bryan.
 
 ### **7.4. CertificateCheck**
 
@@ -462,8 +516,6 @@ ordering = ["-checked_at", "-id"]
 
 De esta forma se conservará el historial completo de intentos y se evitará confundir la imposibilidad de verificar un dominio con el estado real de su certificado.
 
-Responsable de implementación: Bryan.
-
 ### **7.5. Notification**
 
 Registra los avisos generados y enviados por correo electrónico.
@@ -499,8 +551,6 @@ Se establecerá una restricción de unicidad para evitar avisos duplicados del m
 
 La huella digital permitirá distinguir los ciclos de notificación correspondientes a certificados diferentes.
 
-Responsable de implementación: Fred.
-
 ### **7.6. NotificationConfig**
 
 Almacena las preferencias de notificación de cada usuario.
@@ -527,8 +577,6 @@ Ejemplo de configuración:
 ```
 
 Cada usuario tendrá inicialmente una única configuración de notificaciones.
-
-Responsable de implementación: Fred.
 
 ## **8\. Relaciones entre los modelos**
 
@@ -625,6 +673,17 @@ El sistema comprobará qué notificaciones se han enviado para evitar duplicados
 
 La fecha de caducidad se almacenará como fecha y hora. Los días restantes se calcularán utilizando la hora actual, evitando depender de cálculos realizados únicamente en la interfaz.
 
+Las preferencias de cada usuario se gestionarán mediante `NotificationConfig`.
+
+La generación y el envío de avisos deberán respetar:
+
+* La activación o desactivación de las notificaciones.  
+* El correo electrónico configurado para el destinatario.  
+* Los umbrales seleccionados.  
+* El estado del certificado.  
+* La huella digital del certificado.  
+* La prevención de notificaciones duplicadas.
+
 ## **11\. Seguridad y prevención de SSRF**
 
 La funcionalidad de comprobación TLS incorporará controles para impedir que los usuarios utilicen CertiWatch para conectarse a redes privadas o servicios internos.
@@ -647,9 +706,11 @@ Las comprobaciones manuales y automáticas utilizarán el mismo servicio central
 
 Se tomará como referencia la guía de prevención SSRF de OWASP.
 
+Los controles de seguridad no deberán depender únicamente de la validación de formularios o de la interfaz. Se aplicarán también en el servicio que realice la conexión.
+
 ## **12\. Responsabilidades de desarrollo**
 
-Se mantiene la siguiente distribución de responsabilidades:
+Se mantiene la siguiente distribución de responsabilidades de implementación:
 
 | Integrante | Responsabilidad principal |
 | :---- | :---- |
@@ -657,9 +718,11 @@ Se mantiene la siguiente distribución de responsabilidades:
 | Xiomara | Usuarios, autenticación, frontend, dashboard y pruebas JavaScript. |
 | Fred | Notificaciones, correos electrónicos y comprobaciones automáticas. |
 
-Las responsabilidades de implementación se distribuirán entre los integrantes, manteniendo una dirección técnica común.
+Esta distribución organiza el trabajo de implementación. No supone que cada integrante deba tomar decisiones técnicas independientes sobre su módulo.
 
-La dirección técnica establecerá:
+La dirección técnica de ChatGPT será común a todas las aplicaciones y funcionalidades.
+
+ChatGPT establecerá:
 
 * Los criterios de arquitectura.  
 * Los modelos, campos y relaciones.  
@@ -668,19 +731,15 @@ La dirección técnica establecerá:
 * Los criterios de seguridad.  
 * Las convenciones de desarrollo.  
 * La estrategia de pruebas.  
-* Las modificaciones necesarias cuando se detecten problemas técnicos.
+* Las modificaciones necesarias cuando se detecten problemas técnicos.  
+* Las instrucciones para implementar las funcionalidades.  
+* Los criterios para considerar terminada una tarea.
 
-Los integrantes serán responsables de implementar, comprender, probar e integrar las funcionalidades asignadas.
+GitHub Copilot ejecutará las tareas de programación siguiendo las instrucciones y decisiones técnicas establecidas.
 
-Todos participarán en:
+Los integrantes serán responsables de las actuaciones que requieran su participación, como ejecutar instrucciones en sus equipos, utilizar sus cuentas y permisos, facilitar resultados de comandos y pruebas, y colaborar en la integración y despliegue.
 
-* Configuración inicial.  
-* Implementación de sus módulos.  
-* Pruebas correspondientes.  
-* Revisión del código.  
-* Integración de funcionalidades.  
-* Documentación.  
-* Despliegue.
+La distribución de trabajo no limita la capacidad de ChatGPT para analizar, revisar o dirigir técnicamente cualquier módulo del proyecto.
 
 ## **13\. Estrategia de pruebas**
 
@@ -729,6 +788,23 @@ Se probarán los flujos principales:
 
 Las pruebas que dependan de conexiones TLS externas o correo electrónico utilizarán mecanismos controlados para evitar dependencias de servicios externos inestables.
 
+### **13.4. Responsabilidad sobre las pruebas**
+
+ChatGPT definirá los casos de prueba, analizará los resultados disponibles y determinará las correcciones necesarias.
+
+Copilot podrá crear y ejecutar las pruebas cuando el entorno lo permita.
+
+Cuando una prueba requiera acceso a un equipo local, servicio externo, cuenta o permiso que ChatGPT no tenga disponible, se facilitarán instrucciones concretas para obtener el resultado.
+
+No se considerará verificada una funcionalidad únicamente porque se haya generado su código.
+
+Se distinguirá entre:
+
+* Código implementado.  
+* Pruebas ejecutadas.  
+* Pruebas superadas.  
+* Funcionalidad verificada.
+
 ## **14\. Configuración y despliegue**
 
 Se utilizará PostgreSQL tanto en el entorno de producción como en el desarrollo local.
@@ -749,6 +825,10 @@ Las migraciones se ejecutarán de forma controlada durante el despliegue.
 
 También se configurará el mecanismo encargado de ejecutar las comprobaciones periódicas.
 
+ChatGPT definirá los procedimientos técnicos de configuración y despliegue. Las actuaciones que necesiten acceso a cuentas o servicios externos se realizarán mediante las instrucciones correspondientes.
+
+Los secretos y credenciales reales nunca deberán incorporarse al repositorio ni compartirse en conversaciones o documentación pública.
+
 ## **15\. Documentación técnica**
 
 Se mantendrán los siguientes documentos dentro de `docs/`:
@@ -766,29 +846,74 @@ El `README.md` incluirá una descripción del proyecto, tecnologías utilizadas 
 
 La documentación se mantendrá actualizada conforme evolucione el proyecto.
 
+ChatGPT será responsable de determinar qué documentación debe actualizarse cuando se tome una decisión técnica o se modifique una implementación.
+
+Los documentos deberán mantener coherencia entre sí. Si se detectan contradicciones, ChatGPT determinará cuál es la decisión vigente y qué archivos deben corregirse.
+
 ## **16\. Aplicación y mantenimiento de las decisiones técnicas**
 
 Este documento constituye la referencia técnica para desarrollar CertiWatch.
 
 Las decisiones recogidas en sus apartados establecen cómo debe construirse la aplicación y deberán respetarse durante la implementación.
 
+### **16.1. Autoridad para tomar decisiones técnicas**
+
+ChatGPT asumirá la dirección técnica del proyecto y resolverá las cuestiones de programación, arquitectura, diseño de datos, seguridad, integración y pruebas.
+
+Para ello:
+
+1. Revisará primero las decisiones y documentación existentes.  
+2. Analizará las necesidades de la funcionalidad.  
+3. Investigará las alternativas cuando sea necesario.  
+4. Determinará la solución técnicamente más adecuada.  
+5. Documentará la decisión cuando corresponda.  
+6. Preparará las instrucciones de implementación.
+
+No será necesario solicitar aprobación al equipo para adoptar decisiones técnicas que se encuentren dentro de los requisitos y objetivos establecidos.
+
+Solo se solicitará intervención humana cuando exista una cuestión que no pueda resolverse técnicamente sin disponer de información, acceso, permiso o una decisión funcional u organizativa que corresponda al equipo.
+
+### **16.2. Estados de las decisiones y tareas**
+
 Para mantener un seguimiento correcto del desarrollo se distinguirán los siguientes estados:
 
-* **Decisión establecida:** criterio técnico definido que se utilizará como referencia.  
-* **Recomendación:** alternativa técnica que todavía no se ha incorporado como decisión.  
+* **Decisión establecida:** criterio técnico definido por ChatGPT que se utilizará como referencia.  
+* **Análisis técnico en curso:** cuestión que necesita investigación adicional antes de determinar la solución.  
 * **Pendiente de implementación:** diseño o configuración ya definidos que todavía no están reflejados en el código.  
-* **Pendiente de comprobación:** funcionalidad implementada que todavía debe probarse.  
+* **Pendiente de comprobación:** funcionalidad implementada que todavía debe probarse o cuya verificación no se ha completado.  
 * **Cambio necesario:** modificación justificada por un problema detectado o por un requisito que no se está cumpliendo.
 
-La existencia de una decisión técnica documentada no significa que su implementación ya esté terminada.
+Una alternativa técnica en análisis no constituye una decisión definitiva.
 
-Las cuestiones técnicas que todavía no estén definidas se analizarán y resolverán antes de iniciar la implementación correspondiente.
+Una vez completado el análisis, ChatGPT establecerá la solución y actualizará la documentación correspondiente.
 
-Cuando se detecte una incompatibilidad, un problema de seguridad o una contradicción con los requisitos, se determinará la modificación necesaria y se actualizará la documentación.
+No se utilizará el estado de recomendación como mecanismo para dejar decisiones técnicas esperando una aprobación innecesaria del equipo.
+
+### **16.3. Modificación de decisiones existentes**
+
+Cuando se detecte una incompatibilidad, un problema de seguridad, una limitación técnica o una contradicción con los requisitos, ChatGPT determinará la modificación necesaria.
+
+Antes de implementar cambios que afecten a elementos importantes se deberá:
+
+1. Identificar el problema.  
+2. Analizar sus consecuencias.  
+3. Determinar la solución adecuada.  
+4. Actualizar la documentación correspondiente.  
+5. Preparar las instrucciones de implementación.
 
 Los cambios que afecten a modelos, campos, relaciones, contratos entre aplicaciones o arquitectura deberán quedar documentados antes de su implementación.
 
+No se realizarán cambios por preferencia personal ni se introducirán tecnologías innecesarias.
+
+### **16.4. Coherencia entre documentación y código**
+
 La documentación, el código y las instrucciones de desarrollo deberán mantenerse coherentes entre sí.
+
+La existencia de una decisión técnica documentada no significa que su implementación ya esté terminada.
+
+Del mismo modo, una funcionalidad implementada no se considerará completamente verificada hasta que se hayan ejecutado las comprobaciones correspondientes.
+
+ChatGPT mantendrá esta distinción y determinará los pasos necesarios para completar cada tarea.
 
 ## **17\. Resumen de decisiones técnicas**
 
@@ -808,8 +933,9 @@ La documentación, el código y las instrucciones de desarrollo deberán mantene
 | Actualización del certificado | Una comprobación satisfactoria actualiza el certificado actual; un fallo no sobrescribe la última información conocida. |
 | Historial de comprobaciones | Cada intento genera un registro independiente. |
 | Puerto inicial | 443\. |
-| Asistente IA | GitHub Copilot. |
-| Editor | Visual Studio Code y PyCharm (Bryan). |
+| Dirección técnica | ChatGPT. |
+| Asistente de programación | GitHub Copilot. |
+| Editor | Visual Studio Code y PyCharm. |
 | Repositorio | GitHub. |
 | Estrategia de ramas | main \+ develop \+ feature \+ fix \+ docs. |
 | Integración | Pull Requests. |
