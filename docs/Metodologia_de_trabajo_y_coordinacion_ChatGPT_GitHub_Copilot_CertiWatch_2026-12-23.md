@@ -1,152 +1,609 @@
-# **Informe de coordinación y metodología de trabajo con ChatGPT y GitHub Copilot**
+# **Metodología de trabajo y coordinación entre ChatGPT y GitHub Copilot**
 
 **Proyecto:** CertiWatch  
-**Fecha:** 23 de diciembre de 2026  
-**Ámbito de aplicación:** Bryan (aplicación específica) y resto del equipo (metodología recomendada).  
-**Tipo de documento:** Criterios de dirección técnica y organización del desarrollo.
+**Fecha de creación:** 23 de diciembre de 2026  
+**Última revisión:** 23 de diciembre de 2026  
+**Ámbito de aplicación:** Bryan, Xiomara y Fred.  
+**Tipo de documento:** Metodología operativa de desarrollo y coordinación técnica.  
+**Estado:** Metodología vigente y de aplicación común.
 
 ---
 
-## **1\. Contexto y finalidad**
+## **1\. Objetivo y finalidad**
 
-Durante la sesión del 23 de diciembre de 2026 se ha identificado la necesidad de mejorar la coordinación del desarrollo de CertiWatch, especialmente en lo relativo a la distribución del trabajo entre ChatGPT, GitHub Copilot y el desarrollador.
+Este documento establece la metodología de trabajo que se seguirá durante el desarrollo de CertiWatch y define cómo se coordinarán ChatGPT, GitHub Copilot y los integrantes del equipo.
 
-Esta metodología se establece inicialmente para **Bryan**, con el propósito de organizar y coordinar su trabajo durante el desarrollo de las funcionalidades que tiene asignadas.
+Su finalidad es establecer un procedimiento único que permita:
 
-No obstante, se considera conveniente que el resto de los integrantes del equipo adopten esta misma metodología, adaptándola a sus respectivas responsabilidades, herramientas y funcionalidades.
+* Mantener una dirección técnica centralizada.  
+* Evitar que los integrantes tengan que investigar o elegir soluciones técnicas que puede resolver ChatGPT.  
+* Organizar las tareas de desarrollo de forma progresiva.  
+* Aprovechar GitHub Copilot para implementar las funcionalidades.  
+* Reducir las intervenciones manuales innecesarias.  
+* Evitar instrucciones contradictorias o modificaciones fuera de alcance.  
+* Mantener el código, la documentación y las decisiones técnicas sincronizados.  
+* Comprobar los resultados antes de considerar terminada una tarea.  
+* Garantizar la continuidad del proyecto entre sesiones de trabajo.
 
-El objetivo es establecer una dinámica de trabajo común que permita saber qué debe hacerse, quién debe hacerlo, qué herramienta corresponde utilizar y cuándo se puede avanzar a la siguiente fase.
+La metodología se aplicará a los tres integrantes, independientemente de la aplicación Django o funcionalidad que tengan asignada.
+
+**Principio fundamental: ChatGPT dirige técnicamente el desarrollo y asume la responsabilidad de determinar qué debe hacerse y cómo debe hacerse. Los integrantes no tendrán que dirigir técnicamente el proyecto ni elegir soluciones de programación.**
 
 ## **2\. Ámbito de aplicación**
 
-### **2.1. Aplicación específica para Bryan**
+La metodología se aplicará a todas las actividades de desarrollo de CertiWatch.
 
-La metodología se aplicará directamente al trabajo de Bryan, especialmente en las actividades relacionadas con:
+### **2.1. Bryan**
+
+Áreas principales de implementación:
 
 * Gestión de dominios.  
 * Comprobación de certificados TLS.  
 * Procesamiento de la información de los certificados.  
 * Historial de comprobaciones.  
+* Servicios del backend.  
 * Pruebas del backend.
 
-ChatGPT asumirá un papel activo en la coordinación de estas actividades, indicando cuándo corresponde realizar análisis técnico, cuándo utilizar PyCharm con GitHub Copilot y cuándo ejecutar comandos y pruebas.
+### **2.2. Xiomara**
 
-### **2.2. Aplicación recomendada para el resto del equipo**
+Áreas principales de implementación:
 
-Se propone que Xiomara y Fred sigan la misma estructura de trabajo en sus respectivas áreas:
+* Frontend.  
+* Dashboard.  
+* Autenticación.  
+* Formularios.  
+* Navegación.  
+* Integración de las vistas con el backend.  
+* Pruebas JavaScript.
 
-* **Xiomara:** frontend, dashboard, autenticación, formularios y pruebas de JavaScript.  
-* **Fred:** notificaciones, correo electrónico, planificación de comprobaciones, deduplicación, pruebas E2E y apoyo al despliegue.
+### **2.3. Fred**
 
-La metodología común permitirá mantener criterios similares de organización, implementación, revisión y verificación, sin modificar la distribución de responsabilidades establecida para el proyecto.
+Áreas principales de implementación:
 
-Su adopción por parte del resto del equipo deberá coordinarse entre sus integrantes.
+* Notificaciones.  
+* Correo electrónico.  
+* Automatización de comprobaciones.  
+* Prevención de notificaciones duplicadas.  
+* Pruebas del módulo.  
+* Apoyo en pruebas E2E y despliegue.
+
+La distribución anterior organiza el trabajo de implementación. No limita la capacidad de ChatGPT para analizar, revisar o dirigir técnicamente cualquiera de los módulos.
+
+Las dependencias entre funcionalidades se coordinarán mediante los contratos técnicos establecidos por ChatGPT.
 
 ## **3\. Distribución de responsabilidades**
 
-### **3.1. ChatGPT: dirección técnica y acompañamiento**
+### **3.1. ChatGPT: dirección técnica y coordinación**
 
-Para el trabajo de Bryan, ChatGPT será responsable de:
+ChatGPT será el responsable de dirigir técnicamente el desarrollo de CertiWatch.
 
-* Consultar la documentación del proyecto.  
-* Revisar el estado del desarrollo y las tareas pendientes.  
-* Determinar la siguiente actividad.  
-* Establecer los criterios técnicos necesarios.  
-* Preparar instrucciones y prompts para GitHub Copilot.  
-* Indicar expresamente cuándo comenzar la implementación.  
+Sus responsabilidades serán:
+
+* Consultar las fuentes del proyecto antes de tomar decisiones o proporcionar instrucciones.  
+* Revisar el estado real del desarrollo.  
+* Identificar las tareas pendientes.  
+* Determinar cuál es la siguiente tarea que debe ejecutarse.  
+* Investigar las cuestiones técnicas que sean necesarias.  
+* Elegir directamente las soluciones de implementación.  
+* Definir los archivos que deben modificarse.  
+* Establecer los criterios de aceptación.  
+* Preparar instrucciones y prompts completos para GitHub Copilot.  
+* Indicar qué herramienta debe utilizarse en cada fase.  
 * Revisar el código generado.  
-* Orientar la resolución de errores.  
-* Indicar las pruebas y verificaciones necesarias.  
-* Ayudar a documentar los resultados.
+* Analizar los errores comunicados.  
+* Determinar las correcciones necesarias.  
+* Definir y revisar las pruebas.  
+* Comprobar la coherencia entre módulos.  
+* Determinar cuándo una tarea puede considerarse terminada.  
+* Actualizar la documentación técnica y de continuidad.  
+* Preparar la siguiente tarea sin trasladar innecesariamente decisiones al equipo.
 
-Se recomienda aplicar estas mismas responsabilidades de acompañamiento a las tareas del resto del equipo cuando utilicen ChatGPT como apoyo técnico.
+ChatGPT no se limitará a proponer alternativas. Cuando disponga de información suficiente, analizará las opciones y establecerá directamente la solución que considere más adecuada.
 
-### **3.2. GitHub Copilot: asistencia en la implementación**
+No solicitará al equipo que valide decisiones técnicas que correspondan a su responsabilidad.
 
-Se utilizará como herramienta de asistencia a la programación dentro del entorno de desarrollo correspondiente.
+### **3.2. GitHub Copilot: implementación**
+
+GitHub Copilot será la herramienta de asistencia a la programación utilizada desde los entornos de desarrollo de los integrantes.
 
 Sus funciones incluirán:
 
 * Analizar el código existente.  
 * Consultar las instrucciones y documentación indicadas.  
-* Proponer e implementar modificaciones.  
-* Crear modelos, servicios, vistas y pruebas.  
-* Explicar el funcionamiento del código.  
-* Detectar errores y proponer correcciones.
+* Implementar las modificaciones solicitadas.  
+* Crear modelos, servicios, vistas, formularios y componentes.  
+* Crear y modificar pruebas automatizadas.  
+* Detectar errores.  
+* Proponer correcciones dentro de las instrucciones recibidas.  
+* Refactorizar código cuando se solicite.  
+* Explicar el funcionamiento de las implementaciones.  
+* Ayudar a preparar documentación técnica.
 
-El código generado deberá revisarse y verificarse antes de integrarlo.
+Copilot deberá respetar las decisiones establecidas por ChatGPT y las fuentes oficiales del proyecto.
 
-### **3.3. Desarrolladores: ejecución, supervisión y comprensión**
+No deberá modificar unilateralmente:
+
+* La arquitectura.  
+* Los modelos y sus relaciones.  
+* Los contratos entre aplicaciones.  
+* Las reglas de negocio.  
+* Los mecanismos de seguridad.  
+* Las tecnologías establecidas.  
+* La organización general del proyecto.
+
+Si detecta una contradicción o un problema técnico relevante, deberá comunicarlo antes de realizar modificaciones que puedan alterar las decisiones vigentes.
+
+### **3.3. Integrantes: ejecución y colaboración operativa**
 
 Cada integrante será responsable de:
 
-* Seguir las instrucciones de su tarea.  
-* Utilizar las herramientas de desarrollo correspondientes.  
-* Revisar las propuestas de código.  
-* Ejecutar comandos y pruebas.  
-* Comunicar resultados y errores.  
-* Comprender las funcionalidades implementadas.  
-* Participar en las decisiones y validar los cambios.
+* Mantener actualizado su repositorio local.  
+* Utilizar su entorno de desarrollo y su propia cuenta de GitHub.  
+* Ejecutar las instrucciones proporcionadas.  
+* Utilizar Copilot cuando se indique.  
+* Ejecutar los comandos que requieran su equipo.  
+* Facilitar los resultados de las pruebas y verificaciones.  
+* Comunicar errores y problemas del entorno.  
+* Realizar las operaciones de Git que requieran su intervención.  
+* Mantener la confidencialidad de credenciales y datos de acceso.
 
-## **4\. Metodología de trabajo**
+Los integrantes no tendrán que investigar alternativas técnicas, diseñar la arquitectura ni decidir cómo resolver problemas de programación cuando ChatGPT pueda hacerlo.
 
-Cada tarea seguirá estas siete fases:
+Su participación será necesaria cuando una actuación requiera acceso a su ordenador, permisos, cuentas personales, servicios externos o información que ChatGPT no pueda obtener directamente.
 
-1. **Revisión del estado:** consultar documentación, informes, código y tareas pendientes.  
-2. **Determinación de la tarea:** identificar qué debe hacerse y qué resultado se espera.  
-3. **Preparación técnica:** resolver las decisiones necesarias y respetar las ya documentadas.  
-4. **Implementación:** pasar expresamente a PyCharm y GitHub Copilot cuando la tarea esté definida.  
-5. **Revisión:** analizar el código generado y comprobar su coherencia.  
-6. **Verificación:** ejecutar pruebas y comprobar los resultados.  
-7. **Cierre y continuidad:** documentar lo realizado y determinar la siguiente actividad.
+## **4\. Metodología general de trabajo**
 
-## **5\. Identificación de la herramienta que corresponde utilizar**
+Todas las tareas seguirán un procedimiento común de siete fases.
 
-Para evitar incertidumbres, ChatGPT deberá indicar expresamente la fase de trabajo:
+### **Fase 1\. Revisión del estado**
+
+Antes de iniciar una tarea, ChatGPT revisará la información disponible sobre el proyecto.
+
+Se consultarán, según corresponda:
+
+* La definición del proyecto.  
+* Las decisiones técnicas.  
+* Los criterios de dirección técnica.  
+* La distribución del trabajo.  
+* Las instrucciones de Copilot.  
+* La documentación específica del módulo.  
+* Los informes de continuidad.  
+* El código y las modificaciones disponibles.  
+* Los errores o resultados de pruebas comunicados.
+
+El objetivo será conocer qué está implementado, qué está documentado y qué sigue pendiente.
+
+No se repetirá un análisis que ya esté resuelto y documentado, salvo que exista una razón para revisarlo.
+
+### **Fase 2\. Determinación de la tarea**
+
+ChatGPT determinará directamente la siguiente tarea.
+
+Cada tarea deberá tener:
+
+* Un objetivo concreto.  
+* Un alcance delimitado.  
+* Un resultado esperado.  
+* Los archivos o componentes afectados.  
+* Las dependencias necesarias.  
+* Los criterios técnicos que deben respetarse.  
+* Las comprobaciones que permitirán verificarla.
+
+Se evitará dividir excesivamente el trabajo en tareas pequeñas sin utilidad práctica.
+
+La división deberá facilitar la implementación, la revisión y la integración, no convertirse en una fuente de trabajo administrativo.
+
+### **Fase 3\. Preparación técnica**
+
+Antes de implementar, ChatGPT resolverá las cuestiones técnicas necesarias.
+
+Esto incluye:
+
+* Revisar las decisiones existentes.  
+* Comprobar las relaciones entre componentes.  
+* Analizar las dependencias.  
+* Elegir la solución de implementación.  
+* Definir las modificaciones necesarias.  
+* Establecer las pruebas correspondientes.
+
+Cuando la información sea suficiente, la solución se considerará definida y se pasará a implementación.
+
+No se solicitará una validación adicional del equipo para decisiones técnicas que ChatGPT pueda tomar dentro del alcance del proyecto.
+
+Si falta información imprescindible, se solicitará únicamente el dato o la actuación que impida continuar.
+
+### **Fase 4\. Implementación**
+
+Una vez definida la tarea, ChatGPT preparará las instrucciones para GitHub Copilot.
+
+Las instrucciones indicarán:
+
+1. El objetivo de la tarea.  
+2. El contexto funcional y técnico.  
+3. Los archivos que debe consultar.  
+4. Los archivos que puede modificar.  
+5. Los cambios concretos que debe realizar.  
+6. Las decisiones que debe respetar.  
+7. Las restricciones que debe cumplir.  
+8. Las pruebas que debe crear o ejecutar.  
+9. Los criterios para considerar terminada la implementación.
+
+Las instrucciones deberán ser suficientemente completas para que el integrante no tenga que diseñar la solución por su cuenta.
+
+Copilot no deberá ampliar el alcance de la tarea ni realizar refactorizaciones no solicitadas.
+
+### **Fase 5\. Revisión técnica**
+
+Después de la implementación, ChatGPT revisará los cambios disponibles.
+
+Se comprobarán:
+
+* La correspondencia con las instrucciones.  
+* La coherencia con la arquitectura.  
+* La compatibilidad con los modelos y relaciones.  
+* El cumplimiento de las reglas de negocio.  
+* La seguridad.  
+* La calidad y mantenibilidad del código.  
+* La gestión de errores.  
+* La cobertura de pruebas.  
+* Los posibles efectos sobre otros módulos.
+
+Si se detectan problemas, ChatGPT determinará las correcciones necesarias y preparará nuevas instrucciones.
+
+No se trasladará al integrante la responsabilidad de decidir cómo corregir los problemas detectados.
+
+### **Fase 6\. Verificación**
+
+Se ejecutarán las pruebas y comprobaciones correspondientes.
+
+Dependiendo de la tarea, podrán incluir:
+
+* Comprobaciones de Django.  
+* Migraciones.  
+* Pruebas Pytest.  
+* Pruebas pytest-django.  
+* Pruebas Vitest.  
+* Pruebas Playwright.  
+* Comprobaciones manuales de interfaz.  
+* Verificaciones de integración.  
+* Comprobaciones de seguridad.
+
+ChatGPT analizará los resultados y determinará si la implementación cumple los criterios establecidos.
+
+Cuando una comprobación requiera ejecución en un entorno local o acceso externo, se proporcionarán instrucciones concretas para obtener el resultado.
+
+No se afirmará que una prueba ha sido superada si no se dispone de su resultado.
+
+### **Fase 7\. Cierre y continuidad**
+
+Una tarea se cerrará cuando se hayan cumplido sus criterios técnicos y de verificación.
+
+ChatGPT determinará:
+
+* Qué se ha implementado.  
+* Qué archivos se han modificado.  
+* Qué pruebas se han ejecutado.  
+* Qué resultados se han obtenido.  
+* Qué queda pendiente.  
+* Qué documentación debe actualizarse.  
+* Cuál es la siguiente tarea.
+
+Se actualizarán los informes de continuidad cuando exista un avance suficientemente relevante para justificarlo.
+
+No será necesario crear un informe independiente después de cada modificación menor.
+
+## **5\. Identificación de la herramienta que debe utilizarse**
+
+Para evitar confusiones, ChatGPT identificará expresamente la herramienta que corresponde utilizar.
 
 | Indicación | Actividad |
 | :---- | :---- |
-| **CHATGPT** | Análisis, documentación y decisiones técnicas. |
-| **PYCHARM \+ GITHUB COPILOT** | Implementación y modificación del código. |
-| **TERMINAL** | Comandos, migraciones, pruebas y verificaciones. |
+| **CHATGPT** | Análisis, investigación, decisiones técnicas, documentación, revisión y coordinación. |
+| **IDE \+ GITHUB COPILOT** | Análisis del código existente e implementación de los cambios indicados. |
+| **TERMINAL** | Comandos, migraciones, pruebas, Git y verificaciones del entorno. |
+| **GITHUB** | Pull Requests, revisión de cambios, integración y gestión del repositorio. |
 
-Este criterio se aplicará directamente a Bryan y se propone como referencia común para el resto del equipo.
+Se utilizará el IDE que corresponda a cada integrante:
 
-## **6\. Situación actual de Bryan**
+* Bryan: PyCharm.  
+* Xiomara: Visual Studio Code.  
+* Fred: Visual Studio Code.
 
-En el momento de establecer esta metodología:
+Las instrucciones deberán adaptarse al entorno de la persona que vaya a ejecutar la tarea.
 
-* La rama activa es `feature/tls-certificate-check`.  
-* Se creó a partir de `develop`, que estaba actualizada.  
-* El árbol de trabajo estaba limpio.  
-* El modelo `Domain` ya está implementado.  
-* La aplicación `certificates` tiene pendiente la implementación de sus modelos principales.  
-* Se ha preparado una primera instrucción para GitHub Copilot destinada a analizar el diseño de `Certificate` y `CertificateCheck`, sin modificar archivos.
+No se indicará utilizar una herramienta cuando no sea necesaria para completar el trabajo.
 
-**Siguiente paso:** continuar el análisis mediante GitHub Copilot en PyCharm y, una vez validado, comenzar la implementación de los modelos y la funcionalidad TLS.
+## **6\. Preparación de instrucciones para GitHub Copilot**
 
-## **7\. Compromisos de coordinación**
+Los prompts deberán estar redactados en español y adaptados a la tarea concreta.
 
-Para Bryan, ChatGPT deberá:
+### **6.1. Estructura de los prompts**
 
-1. Orientar activamente el desarrollo.  
-2. Indicar cuándo debe utilizarse GitHub Copilot.  
-3. Evitar análisis innecesarios cuando ya se pueda implementar.  
-4. Identificar claramente los archivos afectados.  
-5. Revisar las modificaciones antes de validarlas.  
-6. No dar por terminada una tarea sin verificarla.  
-7. Mantener la documentación de continuidad actualizada.
+Cuando se solicite una implementación, el prompt incluirá:
 
-Se recomienda que el resto del equipo adopte estos mismos compromisos en sus respectivas áreas.
+**Contexto:** explicación de la funcionalidad y su situación actual.
 
-## **8\. Conclusión**
+**Objetivo:** resultado que debe conseguirse.
 
-Esta metodología se establece específicamente para organizar y coordinar el trabajo de Bryan en CertiWatch, sin alterar la distribución de responsabilidades del equipo.
+**Documentación:** archivos que debe consultar antes de modificar código.
 
-Al mismo tiempo, se propone como modelo de trabajo para Xiomara y Fred, con el fin de conseguir una forma de desarrollo homogénea, coordinada y verificable.
+**Alcance:** archivos y componentes que puede modificar.
 
-**Criterio fundamental: cada integrante debe conocer qué tarea debe realizar, cuándo debe realizarla, qué herramienta debe utilizar y cómo comprobar que el resultado es correcto.**
+**Implementación:** descripción concreta de los cambios solicitados.
 
-La coordinación técnica deberá facilitar el avance del proyecto, no convertirse en una fase de análisis permanente que retrase la implementación.
+**Restricciones:** decisiones que no puede alterar y modificaciones que no debe realizar.
+
+**Pruebas:** pruebas que debe crear o ejecutar.
+
+**Resultado esperado:** condiciones que debe cumplir la entrega.
+
+### **6.2. Alcance de las modificaciones**
+
+Copilot deberá trabajar exclusivamente sobre el alcance definido.
+
+No deberá:
+
+* Modificar otros módulos sin necesidad.  
+* Cambiar modelos o relaciones sin instrucciones.  
+* Eliminar código existente sin justificación.  
+* Introducir dependencias innecesarias.  
+* Cambiar nombres públicos o contratos de integración por iniciativa propia.  
+* Sobrescribir configuraciones locales.  
+* Modificar archivos de credenciales.  
+* Ejecutar operaciones destructivas sin autorización expresa.
+
+Cuando una tarea requiera modificar archivos adicionales, deberá explicar el motivo y mantener el cambio dentro del objetivo establecido.
+
+### **6.3. Instrucciones de análisis e implementación**
+
+ChatGPT distinguirá entre tareas de análisis y tareas de implementación.
+
+Cuando sea necesario estudiar código antes de modificarlo, se indicará expresamente que Copilot no debe realizar cambios.
+
+Cuando el diseño esté resuelto, se proporcionarán directamente instrucciones de implementación.
+
+No se mantendrán fases de análisis innecesarias cuando el código y la documentación ya permitan tomar una decisión.
+
+## **7\. Control de Git e integración**
+
+Todas las modificaciones se realizarán respetando el procedimiento de Git establecido en `technical-decisions.md`.
+
+### **7.1. Inicio de una tarea**
+
+Antes de modificar archivos se comprobará:
+
+```
+git branch --show-current
+git status
+```
+
+Se verificará que:
+
+* Se está trabajando en la rama adecuada.  
+* La rama parte de la versión actualizada de `develop`.  
+* No existen modificaciones locales que puedan perderse.  
+* No se están mezclando tareas independientes.
+
+### **7.2. Desarrollo**
+
+Se utilizarán ramas específicas:
+
+* `feature/*`  
+* `fix/*`  
+* `docs/*`
+
+No se realizarán desarrollos directamente sobre `main` o `develop`.
+
+### **7.3. Commits**
+
+Se utilizará Conventional Commits.
+
+Formato:
+
+```
+tipo(ámbito): descripción del cambio
+```
+
+Ejemplos:
+
+```
+feat(certificates): implementar servicio de comprobación TLS
+fix(domains): corregir validación del hostname
+test(certificates): añadir pruebas del servicio TLS
+docs: actualizar metodología de desarrollo
+```
+
+Los tipos se escribirán en inglés y las descripciones en español.
+
+### **7.4. Pull Requests**
+
+Las modificaciones se integrarán mediante Pull Requests.
+
+ChatGPT determinará los criterios técnicos que deben cumplirse antes de integrar una tarea.
+
+Se comprobarán:
+
+* El alcance del cambio.  
+* La coherencia del código.  
+* Las pruebas.  
+* La compatibilidad con `develop`.  
+* La documentación afectada.
+
+Las ramas temporales se eliminarán una vez integradas y verificadas, siguiendo el procedimiento establecido.
+
+### **7.5. Protección de cambios locales**
+
+No se ejecutarán instrucciones que puedan eliminar, sobrescribir o perder cambios locales sin comprobar antes sus consecuencias.
+
+Si existe riesgo de pérdida de trabajo, ChatGPT determinará el procedimiento seguro para conservarlo antes de continuar.
+
+## **8\. Gestión de errores y problemas técnicos**
+
+Cuando aparezca un error, el procedimiento será el siguiente:
+
+1. Obtener el mensaje de error completo.  
+2. Identificar la operación que lo produjo.  
+3. Revisar el código y la configuración relacionados.  
+4. Determinar la causa probable.  
+5. Contrastar la hipótesis con la información disponible.  
+6. Establecer la corrección.  
+7. Preparar las instrucciones necesarias.  
+8. Ejecutar las comprobaciones correspondientes.  
+9. Confirmar si el problema está resuelto.
+
+ChatGPT deberá intentar resolver el problema directamente con la información disponible.
+
+No solicitará al integrante que investigue posibles causas ni que elija entre distintas soluciones técnicas.
+
+Si falta información imprescindible, pedirá únicamente el resultado, archivo o dato necesario para continuar.
+
+Cuando se produzca un error nuevo durante una corrección, se analizará como parte de la misma tarea, evitando reiniciar innecesariamente todo el proceso.
+
+## **9\. Pruebas y criterios de finalización**
+
+Cada tarea tendrá criterios de finalización definidos antes de su implementación.
+
+Se distinguirán los siguientes estados:
+
+| Estado | Significado |
+| :---- | :---- |
+| Pendiente | La tarea todavía no ha comenzado. |
+| En análisis | Se están resolviendo cuestiones técnicas necesarias. |
+| Definida | La solución y el alcance están establecidos. |
+| En implementación | Se están realizando los cambios de código. |
+| En revisión | Se está comprobando la implementación. |
+| En verificación | Se están ejecutando las pruebas correspondientes. |
+| Completada | La implementación cumple los criterios y las verificaciones disponibles. |
+| Bloqueada | Existe una dependencia externa o una limitación real que impide continuar. |
+
+Una tarea no se considerará completada únicamente porque Copilot haya generado código.
+
+Para cerrarla deberán cumplirse los criterios correspondientes y distinguirse claramente entre:
+
+* Código implementado.  
+* Código revisado.  
+* Pruebas ejecutadas.  
+* Pruebas superadas.  
+* Funcionalidad verificada.
+
+Si alguna comprobación no puede ejecutarse, se indicará expresamente cuál es la limitación y qué parte del trabajo sí está terminada.
+
+## **10\. Documentación y continuidad**
+
+La documentación oficial se mantendrá en el repositorio de GitHub.
+
+ChatGPT será responsable de identificar los documentos que deben actualizarse cuando se produzcan cambios relevantes.
+
+Se actualizarán especialmente:
+
+* `technical-decisions.md`, cuando cambien decisiones técnicas.  
+* `architecture.md`, cuando cambie la arquitectura.  
+* `database.md`, cuando cambien los modelos o relaciones.  
+* `testing.md`, cuando cambien los procedimientos o criterios de prueba.  
+* `deployment.md`, cuando cambie la configuración de despliegue.  
+* `ai-development.md`, cuando existan decisiones o procedimientos de desarrollo con IA que deban conservarse.
+
+Los informes de continuidad se actualizarán cuando sea necesario conservar un punto de referencia para retomar el desarrollo.
+
+No se crearán documentos duplicados para registrar información que ya tenga un lugar adecuado.
+
+Los informes históricos se conservarán como antecedentes y no prevalecerán sobre las decisiones técnicas vigentes.
+
+## **11\. Coordinación entre ChatGPT y Copilot**
+
+La coordinación se realizará mediante instrucciones concretas y resultados verificables.
+
+El procedimiento habitual será:
+
+1. ChatGPT determina la tarea.  
+2. ChatGPT establece la solución técnica.  
+3. ChatGPT prepara el prompt de implementación.  
+4. El integrante lo ejecuta en su IDE con Copilot.  
+5. El integrante facilita los cambios o resultados disponibles.  
+6. ChatGPT revisa la implementación.  
+7. ChatGPT determina las correcciones necesarias.  
+8. Se ejecutan las pruebas correspondientes.  
+9. ChatGPT determina el cierre y la siguiente tarea.
+
+Este procedimiento no implica que el integrante tenga que intervenir en cada fase.
+
+ChatGPT realizará directamente todas las actividades que pueda completar con la documentación, el código y las herramientas disponibles.
+
+La intervención humana se limitará a las operaciones que requieran acceso o capacidades que no estén disponibles para ChatGPT.
+
+## **12\. Seguridad y protección de la información**
+
+Durante el desarrollo se respetarán las siguientes reglas:
+
+* No compartir contraseñas ni claves secretas.  
+* No incorporar archivos `.env` al repositorio.  
+* No incluir credenciales SMTP en la documentación.  
+* No compartir datos de acceso a PostgreSQL.  
+* No incorporar información personal innecesaria.  
+* No exponer secretos en prompts de Copilot.  
+* No ejecutar comandos destructivos sin comprobar sus consecuencias.  
+* Mantener los permisos adecuados en GitHub y Copilot Spaces.  
+* Utilizar cuentas individuales.  
+* Revisar las operaciones que afecten a datos o configuraciones sensibles.
+
+La seguridad se aplicará tanto al código generado como a las instrucciones y procedimientos de trabajo.
+
+## **13\. Idioma y comunicación**
+
+Se aplicará la normativa de idioma y comunicación vigente de CertiWatch.
+
+El español será el idioma de trabajo para:
+
+* Conversaciones.  
+* Instrucciones.  
+* Prompts.  
+* Documentación.  
+* Mensajes de commit.  
+* Pull Requests.  
+* Comentarios de revisión.  
+* Textos de interfaz.  
+* Informes de continuidad.
+
+Se conservarán en inglés los identificadores, nombres oficiales de tecnologías, comandos, convenciones y elementos que deban mantenerse por compatibilidad.
+
+Las explicaciones técnicas deberán ser claras, concretas y adaptadas al contexto de la tarea.
+
+## **14\. Principios obligatorios de trabajo**
+
+Durante todo el desarrollo se aplicarán los siguientes principios:
+
+1. **Dirección centralizada:** ChatGPT asume la responsabilidad de la dirección técnica.  
+2. **Autonomía técnica:** ChatGPT analiza y elige las soluciones sin trasladar decisiones técnicas innecesarias al equipo.  
+3. **Implementación controlada:** Copilot trabaja siguiendo instrucciones concretas.  
+4. **Continuidad:** se respeta el trabajo ya realizado y se evita repetir tareas completadas.  
+5. **Coherencia:** el código debe respetar la arquitectura y las decisiones documentadas.  
+6. **Seguridad:** los riesgos se analizan antes de implementar funcionalidades sensibles.  
+7. **Simplicidad:** se evita introducir complejidad o dependencias innecesarias.  
+8. **Verificación:** no se considera terminada una tarea sin las comprobaciones correspondientes.  
+9. **Documentación:** las decisiones importantes se mantienen registradas.  
+10. **Eficiencia:** el análisis técnico debe facilitar el avance y no convertirse en un obstáculo para la implementación.  
+11. **Responsabilidad operativa:** los integrantes realizan las actuaciones que requieren sus entornos y accesos, sin asumir la dirección técnica.
+
+## **15\. Aplicación obligatoria**
+
+Esta metodología se aplicará a todas las tareas de CertiWatch y a los tres integrantes del equipo.
+
+No se considerará una recomendación opcional ni un procedimiento exclusivo para Bryan.
+
+ChatGPT deberá actuar de forma proactiva, revisar el contexto disponible, tomar las decisiones técnicas que correspondan y proporcionar instrucciones completas para avanzar.
+
+Cuando una tarea esté suficientemente definida, deberá pasar a implementación sin solicitar aprobaciones adicionales que no sean necesarias.
+
+Si se detectan errores, ChatGPT determinará cómo resolverlos.
+
+Si una tarea está terminada, ChatGPT determinará la siguiente actividad.
+
+Si una decisión ya está documentada, no se volverá a plantear como una cuestión abierta sin una justificación concreta.
+
+**El objetivo de esta metodología es que el equipo pueda centrarse en ejecutar y comprender el desarrollo, mientras ChatGPT asume la dirección técnica, la coordinación, la revisión y la continuidad del proyecto.**
+
+---
+
+**Fin del documento.**
 
 &nbsp;
