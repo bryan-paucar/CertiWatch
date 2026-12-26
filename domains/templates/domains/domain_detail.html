@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Detalle del dominio</title>
+</head>
+<body>
+    <h1>{{ domain.hostname }}:{{ domain.port }}</h1>
+    <p>Supervisión: {% if domain.is_active %}activa{% else %}inactiva{% endif %}</p>
+    <p><a href="{% url 'domains:update' domain.pk %}">Editar</a></p>
+    <p><a href="{% url 'domains:delete' domain.pk %}">Eliminar</a></p>
+    <p><a href="{% url 'domains:list' %}">Volver al listado</a></p>
+</body>
+</html>

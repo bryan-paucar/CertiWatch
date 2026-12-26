@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Dominio</title>
+</head>
+<body>
+    <h1>{% if object %}Editar dominio{% else %}Registrar dominio{% endif %}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+            <p>
+                {{ field.label_tag }}
+                {{ field }}
+                {{ field.errors }}
+            </p>
+        {% endfor %}
+        <button type="submit">Guardar</button>
+    </form>
+    <p><a href="{% url 'domains:list' %}">Volver al listado</a></p>
+</body>
+</html>
