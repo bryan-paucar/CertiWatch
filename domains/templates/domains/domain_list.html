@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Dominios</title>
+</head>
+<body>
+    <h1>Dominios</h1>
+    <form method="get">
+        <label for="hostname">Buscar por nombre de host</label>
+        <input id="hostname" type="search" name="hostname" value="{{ search_hostname }}">
+        <button type="submit">Buscar</button>
+    </form>
+    <p><a href="{% url 'domains:create' %}">Registrar dominio</a></p>
+    <ul>
+        {% for domain in domains %}
+            <li>
+                <a href="{% url 'domains:detail' domain.pk %}">{{ domain.hostname }}:{{ domain.port }}</a>
+            </li>
+        {% empty %}
+            <li>No hay dominios para mostrar.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Eliminar dominio</title>
+</head>
+<body>
+    <h1>Eliminar dominio</h1>
+    <p>¿Deseas eliminar {{ domain.hostname }}:{{ domain.port }}?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirmar eliminación</button>
+    </form>
+    <p><a href="{% url 'domains:detail' domain.pk %}">Cancelar</a></p>
+</body>
+</html>
