@@ -2,7 +2,7 @@
 
 **Proyecto:** CertiWatch  
 **Fecha de creación:** 23 de diciembre de 2026  
-**Última revisión:** 23 de diciembre de 2026  
+**Última revisión:** 28 de diciembre de 2026  
 **Ámbito de aplicación:** Bryan, Xiomara y Fred.  
 **Tipo de documento:** Metodología operativa de desarrollo y coordinación técnica.  
 **Estado:** Metodología vigente y de aplicación común.
@@ -388,11 +388,11 @@ Se verificará que:
 
 Se utilizarán ramas específicas:
 
-* `feature/*`  
-* `fix/*`  
-* `docs/*`
+* `feature/*`: nuevas funcionalidades. La documentación directamente vinculada a una funcionalidad se modificará en esta misma rama.  
+* `fix/*`: correcciones. La documentación directamente vinculada a una corrección se modificará en esta misma rama.  
+* `docs/*`: cambios documentales independientes de una funcionalidad o corrección concreta. Se podrán agrupar cambios documentales relacionados en una sola rama y Pull Request; no se creará una rama `docs/*` para cada modificación pequeña.
 
-No se realizarán desarrollos directamente sobre `main` o `develop`.
+`main` contendrá la versión estable y `develop` será la rama de integración. Todas las ramas temporales partirán de `develop` actualizado y se integrarán mediante Pull Requests. No se realizarán desarrollos directamente sobre `main` o `develop`.
 
 ### **7.3. Commits**
 
@@ -420,6 +420,8 @@ Los tipos se escribirán en inglés y las descripciones en español.
 Las modificaciones se integrarán mediante Pull Requests.
 
 ChatGPT determinará los criterios técnicos que deben cumplirse antes de integrar una tarea.
+
+Cuando una funcionalidad o corrección requiera cambios documentales, estos se incluirán en su misma rama `feature/*` o `fix/*` y en el mismo Pull Request que el código correspondiente. Los cambios documentales independientes se presentarán mediante una rama `docs/*` y su Pull Request; se podrán agrupar modificaciones relacionadas.
 
 Se comprobarán:
 
@@ -490,9 +492,11 @@ Si alguna comprobación no puede ejecutarse, se indicará expresamente cuál es 
 
 ## **10\. Documentación y continuidad**
 
-La documentación oficial se mantendrá en el repositorio de GitHub.
+GitHub será la fuente oficial de la documentación técnica y normativa versionada. Google Drive conservará copias de consulta y respaldo; los documentos incorporados al proyecto de ChatGPT se utilizarán como fuentes de referencia y pueden requerir actualización. Ni Google Drive ni las copias de ChatGPT serán fuentes maestras independientes. No se afirmará que estos servicios se sincronizan automáticamente con GitHub. Las copias se actualizarán cuando resulte necesario, evitando duplicaciones innecesarias.
 
-ChatGPT será responsable de identificar los documentos que deben actualizarse cuando se produzcan cambios relevantes.
+ChatGPT analizará los cambios del proyecto, identificará los documentos y apartados afectados y establecerá el contenido técnico y normativo que debe actualizarse. GitHub Copilot podrá aplicar modificaciones en los archivos Markdown del repositorio local cuando reciba instrucciones concretas, sin modificar decisiones técnicas por iniciativa propia. El equipo revisará las diferencias, ejecutará las operaciones Git y aprobará los Pull Requests.
+
+Los documentos técnicos y normativos versionados son documentos vivos. Cuando cambie una funcionalidad o decisión, se actualizarán únicamente los apartados afectados, evitando reemplazar documentos completos si no es necesario y manteniendo la coherencia entre la documentación y el código. Si una decisión sustituye a otra, se identificará expresamente la decisión anterior sustituida.
 
 Se actualizarán especialmente:
 
@@ -503,11 +507,27 @@ Se actualizarán especialmente:
 * `deployment.md`, cuando cambie la configuración de despliegue.  
 * `ai-development.md`, cuando existan decisiones o procedimientos de desarrollo con IA que deban conservarse.
 
-Los informes de continuidad se actualizarán cuando sea necesario conservar un punto de referencia para retomar el desarrollo.
+Los informes de continuidad se actualizarán cuando sea necesario conservar un punto de referencia para retomar el desarrollo y exista un avance suficientemente significativo. Cada informe nuevo tendrá un nombre de archivo que incluya la fecha. Los informes anteriores se conservarán como registros históricos, no se sobrescribirán y no se generará un informe por cada pequeña modificación.
 
 No se crearán documentos duplicados para registrar información que ya tenga un lugar adecuado.
 
 Los informes históricos se conservarán como antecedentes y no prevalecerán sobre las decisiones técnicas vigentes.
+
+### **10.1. Procedimiento de actualización documental**
+
+Al finalizar una tarea de desarrollo que afecte a la documentación, se seguirá este procedimiento:
+
+Este flujo de actualización al cierre no sustituye la documentación previa obligatoria de decisiones que afecten a la arquitectura, los modelos, las relaciones, la seguridad o los contratos entre módulos. Esas decisiones se documentarán antes de su implementación conforme a `technical-decisions.md`; al finalizar la tarea se actualizarán los apartados necesarios para reflejar el resultado y mantener la coherencia documental.
+
+1. Finalizar la tarea de desarrollo.  
+2. Identificar los documentos afectados.  
+3. Determinar qué apartados deben actualizarse.  
+4. Aplicar los cambios con Copilot o mediante edición directa, siguiendo las decisiones establecidas.  
+5. Revisar las diferencias con Git.  
+6. Comprobar la coherencia documental y técnica.  
+7. Incorporar los cambios en la rama correspondiente: `feature/*` o `fix/*` para documentación vinculada, `docs/*` para cambios independientes.  
+8. Integrar mediante Pull Request.  
+9. Actualizar las copias de referencia de Google Drive y ChatGPT cuando corresponda.
 
 ## **11\. Coordinación entre ChatGPT y Copilot**
 
