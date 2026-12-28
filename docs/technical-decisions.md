@@ -794,6 +794,20 @@ Se tomará como referencia la guía de prevención SSRF de OWASP.
 
 Los controles de seguridad no deberán depender únicamente de la validación de formularios o de la interfaz. Se aplicarán también en el servicio que realice la conexión.
 
+### **11.1. Limitación compartida de frecuencia de comprobaciones**
+
+Se establece un intervalo mínimo de **60 segundos** entre comprobaciones TLS de un mismo dominio.
+
+* **Ámbito:** cada dominio individual. Dos dominios distintos tienen límites independientes.
+* **Uso compartido:** se aplica tanto a las comprobaciones manuales como a las automáticas, porque el control se ejecuta dentro del servicio central `certificates.services.check_domain()` y no solo en la vista.
+* **Configuración:** `CERTIFICATE_CHECK_MIN_INTERVAL_SECONDS = 60` en `config/settings.py`.
+* **Modelo auxiliar:** `certificates.CertificateCheckThrottle`, con relación `OneToOne` a `domains.Domain` (`on_delete=CASCADE`, `related_name="certificate_check_throttle"`) y el campo `last_started_at` (`DateTimeField`, nullable y blank), que almacena el inicio de la última comprobación autorizada. No se modifica el modelo `Domain`.
+* **Reserva atómica:** antes de cualquier operación de red, `check_domain()` reserva el inicio dentro de `transaction.atomic()`. El primer registro de `CertificateCheckThrottle`, relacionado mediante `OneToOne` con `Domain`, se crea con `get_or_create()`, tolerando la creación concurrente. Después, `select_for_update()` bloquea ese registro auxiliar en PostgreSQL para coordinar las comprobaciones concurrentes del mismo dominio entre procesos de Django y evitar que varias solicitudes autoricen comprobaciones que incumplan el intervalo mínimo.
+* **Excepción `CheckRateLimitError`:** cuando se supera el límite, `check_domain()` la propaga con los segundos restantes hasta la siguiente comprobación posible. No se convierte en `check_error` ni genera registro en `CertificateCheck`.
+* **Estados:** no se añade ningún estado de limitación a `CheckStatus`.
+
+Las tareas automáticas deberán gestionar `CheckRateLimitError` al invocar `check_domain()`.
+
 ## **12\. Responsabilidades de desarrollo**
 
 Se mantiene la siguiente distribución de responsabilidades de implementación:
