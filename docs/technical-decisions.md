@@ -3,7 +3,7 @@
 **Proyecto:** CertiWatch  
 **Tipo:** Documento de arquitectura y decisiones técnicas.  
 **Fecha de creación:** 20 de diciembre de 2026  
-**Última revisión:** 26 de diciembre de 2026  
+**Última revisión:** 28 de diciembre de 2026  
 **Estado:** Definición técnica vigente.
 
 ---
@@ -144,7 +144,7 @@ Se utilizará una estrategia basada en dos ramas permanentes y ramas temporales.
 | `develop` | Contiene la versión de integración de las funcionalidades. |
 | `feature/*` | Ramas temporales para desarrollar funcionalidades concretas. |
 | `fix/*` | Ramas temporales para corregir errores. |
-| `docs/*` | Ramas temporales para cambios independientes de documentación. |
+| `docs/*` | Ramas temporales reservadas para cambios documentales independientes de una funcionalidad o corrección concreta. |
 
 Ejemplos:
 
@@ -155,7 +155,9 @@ Ejemplos:
 * `feature/notifications`  
 * `feature/scheduled-checks`
 
-Las ramas temporales se crearán desde `develop` y se eliminarán después de integrar los cambios.
+Todas las ramas temporales partirán de `develop` actualizado y se integrarán mediante Pull Requests. Los cambios documentales directamente relacionados con una funcionalidad o corrección se realizarán en la misma rama `feature/*` o `fix/*` que contiene la implementación. Las ramas `docs/*` se reservarán para modificaciones documentales independientes; podrán agrupar cambios relacionados y no se crearán para cada modificación pequeña.
+
+Las ramas temporales se eliminarán después de integrar los cambios, siguiendo el procedimiento de revisión establecido.
 
 ### **4.3. Flujo de trabajo**
 
@@ -163,10 +165,10 @@ El procedimiento de integración será:
 
 1. Obtener la última versión de `develop`.  
 2. Crear una rama para la tarea correspondiente.  
-3. Realizar exclusivamente los cambios definidos para esa tarea.  
+3. Realizar exclusivamente los cambios definidos para esa tarea; incluir en la misma rama la documentación directamente vinculada a la funcionalidad o corrección.  
 4. Guardar los cambios mediante commits.  
 5. Subir la rama a GitHub.  
-6. Crear un Pull Request hacia `develop`.  
+6. Crear un Pull Request hacia `develop`, incluyendo conjuntamente el código y su documentación asociada. Los cambios documentales independientes se tramitarán mediante una rama `docs/*` y su Pull Request.  
 7. Realizar la revisión técnica correspondiente.  
 8. Ejecutar las pruebas necesarias.  
 9. Integrar los cambios cuando se cumplan los criterios establecidos.
@@ -950,13 +952,15 @@ Se mantendrán los siguientes documentos dentro de `docs/`:
 
 El `README.md` incluirá una descripción del proyecto, tecnologías utilizadas e instrucciones de instalación y ejecución local.
 
-La documentación se mantendrá actualizada conforme evolucione el proyecto.
+GitHub será la fuente oficial de la documentación técnica y normativa versionada del proyecto. Google Drive conservará copias de consulta y respaldo, y los documentos incorporados al proyecto de ChatGPT servirán como fuentes de referencia; estas copias pueden requerir actualización y ninguna constituye una fuente maestra independiente. No se presupone sincronización automática entre GitHub, Google Drive y ChatGPT. Las copias se actualizarán cuando resulte necesario, evitando duplicaciones innecesarias.
 
-ChatGPT será responsable de determinar qué documentación debe actualizarse cuando se tome una decisión técnica o se modifique una implementación.
+Los documentos técnicos y normativos versionados serán documentos vivos y se mantendrán actualizados conforme evolucione el proyecto. ChatGPT analizará los cambios, determinará qué documentos y apartados deben actualizarse y establecerá el contenido técnico y normativo. GitHub Copilot podrá aplicar modificaciones en los archivos Markdown del repositorio local siguiendo instrucciones concretas. El equipo revisará los cambios, realizará las operaciones Git y aprobará los Pull Requests. Copilot no modificará decisiones técnicas por iniciativa propia.
+
+Cuando cambie una funcionalidad o decisión, se actualizarán únicamente los apartados afectados, evitando reemplazar documentos completos cuando no sea necesario y manteniendo la coherencia entre documentación y código. Si se modifica una decisión anterior, se identificará la decisión sustituida.
+
+Los informes de estado y continuidad se crearán cuando exista un avance suficientemente significativo, con un nombre de archivo que incluya la fecha. Se conservarán los informes anteriores como registros históricos, no se sobrescribirán y no se generará un informe por cada modificación pequeña. Los informes recogerán los avances, las tareas realizadas, las verificaciones ejecutadas y los asuntos pendientes; no sustituirán las decisiones técnicas vigentes.
 
 Los documentos deberán mantener coherencia entre sí. Si se detectan contradicciones, ChatGPT determinará cuál es la decisión vigente y qué archivos deben corregirse.
-
-Los informes de estado y continuidad recogerán los avances, las tareas realizadas, las verificaciones ejecutadas y los asuntos pendientes en una fecha determinada. No sustituirán este documento ni se utilizarán como registro de pruebas dentro de las decisiones técnicas.
 
 ## **16\. Aplicación y mantenimiento de las decisiones técnicas**
 
@@ -1071,8 +1075,8 @@ Cualquier cambio que afecte a estos contratos deberá analizarse y documentarse 
 | Asistente de programación | GitHub Copilot. |
 | Editor | Visual Studio Code y PyCharm. |
 | Repositorio | GitHub. |
-| Estrategia de ramas | main \+ develop \+ feature \+ fix \+ docs. |
-| Integración | Pull Requests. |
+| Estrategia de ramas | `main` estable y `develop` de integración; todas las ramas temporales parten de `develop` actualizado. `feature/*` y `fix/*` incluyen su documentación asociada; `docs/*` se reserva para cambios documentales independientes, que pueden agruparse. |
+| Integración | Pull Requests hacia `develop`; el código y la documentación vinculada a una funcionalidad o corrección se integran conjuntamente. |
 | Testing | Pytest \+ pytest-django \+ Vitest \+ Playwright. |
 | Despliegue | Render. |
 

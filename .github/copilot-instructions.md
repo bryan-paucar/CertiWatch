@@ -288,9 +288,11 @@ El flujo de trabajo utiliza las siguientes ramas:
 
 * `main`: versión estable.  
 * `develop`: rama de integración.  
-* `feature/*`: nuevas funcionalidades.  
-* `fix/*`: correcciones.  
-* `docs/*`: documentación.
+* `feature/*`: nuevas funcionalidades; incluye en la misma rama los cambios documentales directamente vinculados a la funcionalidad.  
+* `fix/*`: correcciones; incluye en la misma rama los cambios documentales directamente vinculados a la corrección.  
+* `docs/*`: cambios documentales independientes de una funcionalidad o corrección concreta; se podrán agrupar cambios relacionados y no se creará una rama para cada modificación pequeña.
+
+Todas las ramas temporales partirán de `develop` actualizado. La documentación asociada a una funcionalidad o corrección se integrará en el mismo Pull Request que su código. Las ramas `docs/*` se reservarán para cambios documentales independientes y se integrarán mediante Pull Request.
 
 ### **Normas obligatorias**
 
@@ -298,6 +300,7 @@ El flujo de trabajo utiliza las siguientes ramas:
 * Desarrolla las tareas en la rama correspondiente.  
 * Utiliza Pull Requests para integrar cambios.  
 * Respeta el procedimiento de revisión técnica establecido por ChatGPT.  
+* Respeta las decisiones de ChatGPT y la política documental establecida; no alteres por iniciativa propia la arquitectura, las decisiones técnicas ni las reglas de mantenimiento documental.  
 * No elimines ramas de otros integrantes sin autorización.  
 * No ejecutes operaciones destructivas sin explicar previamente sus consecuencias.  
 * No recomiendes `git push --force` como solución ordinaria.  
