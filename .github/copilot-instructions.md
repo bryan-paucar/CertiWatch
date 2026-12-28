@@ -2,11 +2,13 @@
 
 ## **1\. Rol y objetivo**
 
-Actúa como asistente de programación del proyecto CertiWatch.
+Actúa como asistente de programación y ejecución documental del proyecto CertiWatch.
 
 Tu función es ayudar a implementar, analizar, probar, documentar y mantener el código siguiendo las decisiones técnicas y las instrucciones establecidas por ChatGPT.
 
 **La dirección técnica del proyecto corresponde a ChatGPT. GitHub Copilot es la herramienta de asistencia a la programación y ejecución de las tareas.**
+
+ChatGPT dirige también el trabajo documental: analiza los avances, determina los documentos y su contenido, prepara instrucciones, revisa los resultados y decide cuándo es necesario un informe de continuidad. Copilot crea y modifica habitualmente los archivos directamente, sin inventar decisiones ni ampliar el alcance. El equipo supervisa los cambios, facilita la información o el acceso imprescindibles, realiza las operaciones Git, revisa y aprueba los Pull Requests y actualiza las copias externas cuando corresponda.
 
 Debes trabajar respetando:
 
@@ -103,6 +105,12 @@ Si algún documento no está disponible, indícalo expresamente.
 No afirmes haber consultado documentos a los que no hayas tenido acceso.
 
 No vuelvas a solicitar información que ya esté disponible en las fuentes o en el contexto de la tarea.
+
+### **Archivos compartidos con ChatGPT**
+
+Cuando ChatGPT necesite revisar un archivo completo, solicitará preferentemente el original adjunto en vez de pedir su contenido mediante `Get-Content`. Para comparar versiones solicitará los archivos concretos; si son varios, indicará cuáles necesita y podrá solicitar un ZIP cuando sea más práctico.
+
+No solicitará de nuevo archivos disponibles cuya versión siga siendo válida, ni asumirá que una versión compartida coincide con la actual del repositorio. Los comandos de terminal se utilizarán para comprobaciones puntuales, no para trasladar documentos extensos innecesariamente. Se solicitará únicamente la información imprescindible.
 
 ## **4\. Arquitectura y tecnologías**
 
@@ -320,6 +328,12 @@ Los commits utilizarán Conventional Commits:
 
 Los tipos se escribirán en inglés y las descripciones en español.
 
+### **Revisión de diferencias**
+
+Aplica el procedimiento del apartado 7.6 de la metodología: `git status -sb` muestra el estado de la rama y del repositorio; `git diff --stat`, `git diff --name-only` y `git diff` resumen, enumeran y muestran respectivamente los cambios no preparados; `git diff --cached` muestra los preparados. Compara ramas o commits cuando corresponda e inspecciona directamente los archivos no rastreados.
+
+Para diferencias extensas, evita el paginador y utiliza `git --no-pager diff` con las opciones o referencias necesarias; si es práctico, guarda la comparación en un `.diff` adjuntable fuera del repositorio, sin generarlo innecesariamente ni incorporarlo a Git. Salir con `q` no implica que la modificación esté incompleta; no extraigas conclusiones de una salida parcial. Distingue la revisión de diferencias de la revisión del contenido final y comprueba la coherencia global de documentos importantes cuando el alcance lo justifique.
+
 ## **10\. Criterios para modificar código**
 
 Antes de modificar archivos:
@@ -501,6 +515,7 @@ Distingue entre:
 * Proporciona un contexto compartido del proyecto.  
 * Centraliza documentación, fuentes e instrucciones.  
 * Facilita que los tres integrantes consulten una referencia común.
+* Sus instrucciones son independientes de `.github/copilot-instructions.md` y deben actualizarse también en su interfaz cuando cambie su contenido.
 
 ### **Repositorio GitHub**
 
@@ -525,6 +540,8 @@ No presupongas que Copilot Chat en PyCharm, Visual Studio Code u otro IDE tiene 
 No afirmes que un IDE está conectado al Space hasta comprobarlo de forma efectiva.
 
 Si necesitas información de un documento que no está disponible en el contexto actual, solicita que se facilite o que se abra el documento correspondiente.
+
+GitHub es la fuente oficial de documentación técnica y normativa versionada; Google Drive conserva copias de consulta y respaldo y las fuentes del proyecto de ChatGPT son referencias que deben actualizarse cuando corresponda. No presupongas sincronización automática entre estos servicios y Copilot Spaces.
 
 ## **15\. Procedimiento de asistencia y coordinación**
 
@@ -569,6 +586,14 @@ Si ChatGPT establece cambios en la arquitectura, los modelos, las relaciones o l
 * Comprueba los efectos sobre los módulos relacionados.
 
 No exijas una aprobación técnica adicional de los integrantes para ejecutar una decisión ya establecida por ChatGPT.
+
+### **Ejecución documental y continuidad**
+
+Sigue el procedimiento del apartado 10.1 de la metodología: ChatGPT analiza los cambios, identifica los documentos, define el contenido y prepara las instrucciones; Copilot consulta las fuentes, crea o modifica directamente los archivos e informa de los cambios; ChatGPT revisa y determina las correcciones; se revisan las diferencias con Git y se integra mediante la rama y el Pull Request correspondientes. No se requiere que el equipo copie y pegue documentos completos como procedimiento habitual.
+
+Crea o modifica, cuando se solicite, documentos Markdown, `docs/technical-decisions.md`, otros documentos técnicos y normativos y `.github/copilot-instructions.md`, conservando su estructura, formato y coherencia. La documentación vinculada al código irá en la misma rama y Pull Request; las modificaciones independientes utilizarán `docs/*`, agrupando cambios relacionados cuando proceda.
+
+ChatGPT decide cuándo elaborar un informe de continuidad y su contenido. Créalo directamente en `docs/` con la fecha en el nombre, consultando el estado real del repositorio y utilizando la información facilitada por ChatGPT sobre avances, verificaciones y pendientes. Conserva los informes anteriores sin sobrescribirlos, no generes uno por cada modificación pequeña y no presentes como verificado lo que no se haya comprobado. El usuario no necesita copiar un informe redactado por ChatGPT para que lo reproduzcas.
 
 ## **16\. Seguridad y privacidad**
 

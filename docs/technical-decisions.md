@@ -75,7 +75,8 @@ Sus responsabilidades incluyen:
 * Revisar la coherencia entre el código y la documentación.  
 * Determinar las modificaciones necesarias.  
 * Preparar las instrucciones de implementación.  
-* Mantener actualizadas las decisiones técnicas.
+* Determinar los documentos afectados, su contenido y la necesidad de nuevos informes de continuidad.  
+* Revisar la coherencia de las decisiones, los documentos y los resultados implementados.
 
 ChatGPT tomará directamente las decisiones técnicas que estén dentro del alcance y los requisitos establecidos para CertiWatch.
 
@@ -83,9 +84,9 @@ No solicitará al equipo que elija entre alternativas técnicas cuando pueda rea
 
 Si existe una limitación real que impide tomar una decisión —por ejemplo, falta de acceso a un entorno, información no disponible o una contradicción con un requisito funcional— identificará exactamente qué información o actuación resulta imprescindible.
 
-### **3.2. GitHub Copilot: asistencia de programación**
+### **3.2. GitHub Copilot: ejecución de programación y documentación**
 
-GitHub Copilot se utilizará como herramienta de programación para ejecutar las tareas definidas por la dirección técnica.
+GitHub Copilot será el ejecutor habitual de las tareas de programación y de las modificaciones documentales definidas por la dirección técnica.
 
 Podrá utilizarse para:
 
@@ -95,7 +96,8 @@ Podrá utilizarse para:
 * Detectar y resolver errores.  
 * Refactorizar código.  
 * Analizar código existente.  
-* Elaborar documentación técnica.  
+* Crear y modificar directamente documentos Markdown, informes de continuidad, `technical-decisions.md` y `.github/copilot-instructions.md`, cuando se solicite.  
+* Consultar los archivos del repositorio para obtener información verificable y comunicar los archivos creados o modificados.  
 * Aplicar cambios en los archivos del proyecto.
 
 Copilot deberá respetar las instrucciones, decisiones técnicas y límites de alcance establecidos.
@@ -839,7 +841,7 @@ ChatGPT establecerá:
 
 GitHub Copilot ejecutará las tareas de programación siguiendo las instrucciones y decisiones técnicas establecidas.
 
-Los integrantes serán responsables de las actuaciones que requieran su participación, como ejecutar instrucciones en sus equipos, utilizar sus cuentas y permisos, facilitar resultados de comandos y pruebas, y colaborar en la integración y despliegue.
+Los integrantes supervisarán los cambios de Copilot, facilitarán la información y los accesos imprescindibles, realizarán las operaciones Git, revisarán y aprobarán los Pull Requests, actualizarán las copias externas cuando corresponda y colaborarán en las pruebas y el despliegue.
 
 La distribución de trabajo no limita la capacidad de ChatGPT para analizar, revisar o dirigir técnicamente cualquier módulo del proyecto.
 
@@ -952,13 +954,13 @@ Se mantendrán los siguientes documentos dentro de `docs/`:
 
 El `README.md` incluirá una descripción del proyecto, tecnologías utilizadas e instrucciones de instalación y ejecución local.
 
-GitHub será la fuente oficial de la documentación técnica y normativa versionada del proyecto. Google Drive conservará copias de consulta y respaldo, y los documentos incorporados al proyecto de ChatGPT servirán como fuentes de referencia; estas copias pueden requerir actualización y ninguna constituye una fuente maestra independiente. No se presupone sincronización automática entre GitHub, Google Drive y ChatGPT. Las copias se actualizarán cuando resulte necesario, evitando duplicaciones innecesarias.
+GitHub será la fuente oficial de la documentación técnica y normativa versionada del proyecto. Google Drive conservará copias de consulta y respaldo, y los documentos incorporados al proyecto de ChatGPT servirán como fuentes de referencia; estas copias pueden requerir actualización y ninguna constituye una fuente maestra independiente. Copilot Spaces centralizará las fuentes e instrucciones compartidas. No se presupone sincronización automática entre estos servicios. Las copias se actualizarán cuando resulte necesario, evitando duplicaciones innecesarias.
 
-Los documentos técnicos y normativos versionados serán documentos vivos y se mantendrán actualizados conforme evolucione el proyecto. ChatGPT analizará los cambios, determinará qué documentos y apartados deben actualizarse y establecerá el contenido técnico y normativo. GitHub Copilot podrá aplicar modificaciones en los archivos Markdown del repositorio local siguiendo instrucciones concretas. El equipo revisará los cambios, realizará las operaciones Git y aprobará los Pull Requests. Copilot no modificará decisiones técnicas por iniciativa propia.
+Los documentos técnicos y normativos versionados serán documentos vivos. ChatGPT analizará los avances, determinará qué documentos deben crearse o actualizarse, definirá su contenido y preparará instrucciones concretas. Copilot será el ejecutor habitual: creará o modificará directamente los archivos del repositorio, mantendrá su estructura y coherencia e informará de los cambios. El equipo revisará los cambios, realizará las operaciones Git y aprobará los Pull Requests. Copilot no inventará ni modificará decisiones técnicas por iniciativa propia ni ampliará el alcance recibido. El flujo detallado figura en el apartado 10.1 de la metodología de trabajo.
 
 Cuando cambie una funcionalidad o decisión, se actualizarán únicamente los apartados afectados, evitando reemplazar documentos completos cuando no sea necesario y manteniendo la coherencia entre documentación y código. Si se modifica una decisión anterior, se identificará la decisión sustituida.
 
-Los informes de estado y continuidad se crearán cuando exista un avance suficientemente significativo, con un nombre de archivo que incluya la fecha. Se conservarán los informes anteriores como registros históricos, no se sobrescribirán y no se generará un informe por cada modificación pequeña. Los informes recogerán los avances, las tareas realizadas, las verificaciones ejecutadas y los asuntos pendientes; no sustituirán las decisiones técnicas vigentes.
+ChatGPT determinará cuándo es necesario un nuevo informe de estado y continuidad y qué debe contener. Copilot creará directamente en `docs/` el archivo Markdown con la fecha, consultando el estado real del repositorio y la información proporcionada por ChatGPT. Se conservarán los informes anteriores como registros históricos, sin sobrescribirlos ni generar uno por cada modificación pequeña. Los informes distinguirán avances, verificaciones y pendientes, sin presentar como comprobado lo que no lo esté ni sustituir las decisiones técnicas vigentes.
 
 Los documentos deberán mantener coherencia entre sí. Si se detectan contradicciones, ChatGPT determinará cuál es la decisión vigente y qué archivos deben corregirse.
 
@@ -978,7 +980,7 @@ Para ello:
 2. Analizará las necesidades de la funcionalidad.  
 3. Investigará las alternativas cuando sea necesario.  
 4. Determinará la solución técnicamente más adecuada.  
-5. Documentará la decisión cuando corresponda.  
+5. Definirá la documentación de la decisión y dirigirá su actualización cuando corresponda.  
 6. Preparará las instrucciones de implementación.
 
 No será necesario solicitar aprobación al equipo para adoptar decisiones técnicas que se encuentren dentro de los requisitos y objetivos establecidos.
@@ -997,7 +999,7 @@ Para mantener un seguimiento correcto del desarrollo se distinguirán los siguie
 
 Una alternativa técnica en análisis no constituye una decisión definitiva.
 
-Una vez completado el análisis, ChatGPT establecerá la solución y actualizará la documentación correspondiente.
+Una vez completado el análisis, ChatGPT establecerá la solución y dirigirá la actualización de la documentación correspondiente mediante Copilot.
 
 No se utilizará el estado de recomendación como mecanismo para dejar decisiones técnicas esperando una aprobación innecesaria del equipo.
 
@@ -1010,7 +1012,7 @@ Antes de implementar cambios que afecten a elementos importantes se deberá:
 1. Identificar el problema.  
 2. Analizar sus consecuencias.  
 3. Determinar la solución adecuada.  
-4. Actualizar la documentación correspondiente.  
+4. Preparar las instrucciones y actualizar la documentación correspondiente mediante Copilot.  
 5. Preparar las instrucciones de implementación.
 
 Los cambios que afecten a modelos, campos, relaciones, contratos entre aplicaciones o arquitectura deberán quedar documentados antes de su implementación.
