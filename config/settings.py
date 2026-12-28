@@ -1,4 +1,3 @@
-
 """
 Configuración principal de Django para CertiWatch.
 
@@ -208,3 +207,12 @@ MAILERS = {
 
 # Tipo de identificador utilizado por defecto en los modelos.
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# ============================================================
+# 14. COMPROBACIONES DE CERTIFICADOS
+# ============================================================
+
+# Intervalo mínimo, en segundos, entre comprobaciones TLS de un mismo dominio.
+# Se aplica a las comprobaciones manuales y a las automáticas.
+CERTIFICATE_CHECK_MIN_INTERVAL_SECONDS = 60

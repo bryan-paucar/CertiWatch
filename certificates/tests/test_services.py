@@ -7,7 +7,7 @@ from unittest.mock import MagicMock, patch
 
 from django.contrib.auth import get_user_model
 from django.db import DatabaseError, connections
-from django.test import SimpleTestCase, TestCase, TransactionTestCase
+from django.test import SimpleTestCase, TestCase, TransactionTestCase, override_settings
 
 from certificates import services
 from certificates.models import Certificate, CertificateCheck, CertificateStatus, CheckStatus
@@ -150,6 +150,9 @@ class AddressTests(SimpleTestCase):
                     services._extract_certificate(tls)
 
 
+# Estas pruebas no comprueban el limitador (tiene su propio módulo de pruebas), por lo que
+# se anula el intervalo únicamente en esta clase para poder repetir comprobaciones.
+@override_settings(CERTIFICATE_CHECK_MIN_INTERVAL_SECONDS=0)
 class CheckDomainTests(TestCase):
     def setUp(self):
         user = get_user_model().objects.create_user(username="usuario")
@@ -438,6 +441,7 @@ class CheckDomainTests(TestCase):
         self.assertEqual(self.domain.certificate_checks.count(), 1)
 
 
+@override_settings(CERTIFICATE_CHECK_MIN_INTERVAL_SECONDS=0)
 class ConcurrentCheckTests(TransactionTestCase):
     def test_older_network_result_cannot_replace_newer_result(self):
         user = get_user_model().objects.create_user(username="usuario")

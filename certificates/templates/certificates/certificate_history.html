@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Historial de certificados de {{ domain.hostname }}</title>
+</head>
+<body>
+    <main>
+        <h1>Certificados de {{ domain.hostname }}:{{ domain.port }}</h1>
+
+        {% if messages %}
+        <ul role="status" aria-live="polite">
+            {% for message in messages %}
+            <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <form method="post" action="{% url 'certificates:check' domain.pk %}">
+            {% csrf_token %}
+            <button type="submit">Comprobar certificado</button>
+        </form>
+
+        <section aria-labelledby="certificado-actual">
+            <h2 id="certificado-actual">Certificado actual conocido</h2>
+            {% if certificate %}
+            <dl>
+                <dt>Nombre común</dt>
+                <dd>{{ certificate.common_name }}</dd>
+                <dt>Emisor</dt>
+                <dd>{{ certificate.issuer }}</dd>
+                <dt>Válido desde</dt>
+                <dd>{{ certificate.valid_from|date:"d/m/Y H:i" }}</dd>
+                <dt>Caduca el</dt>
+                <dd>{{ certificate.valid_until|date:"d/m/Y H:i" }}</dd>
+                <dt>Huella SHA-256</dt>
+                <dd><code>{{ certificate.fingerprint }}</code></dd>
+                <dt>Estado</dt>
+                <dd>{{ certificate.get_status_display }}</dd>
+                <dt>Última actualización</dt>
+                <dd>{{ certificate.last_updated|date:"d/m/Y H:i" }}</dd>
+            </dl>
+            {% else %}
+            <p>Todavía no se ha obtenido información válida del certificado de este dominio.</p>
+            {% endif %}
+        </section>
+
+        <section aria-labelledby="historial-comprobaciones">
+            <h2 id="historial-comprobaciones">Historial de comprobaciones</h2>
+            {% if checks %}
+            <table>
+                <caption>Comprobaciones realizadas, de la más reciente a la más antigua</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Fecha y hora</th>
+                        <th scope="col">Resultado</th>
+                        <th scope="col">Estado del certificado</th>
+                        <th scope="col">Nombre común</th>
+                        <th scope="col">Caducidad</th>
+                        <th scope="col">Error</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for check in checks %}
+                    <tr>
+                        <td>{{ check.checked_at|date:"d/m/Y H:i:s" }}</td>
+                        <td>{{ check.get_status_display }}</td>
+                        <td>{% if check.certificate_status %}{{ check.get_certificate_status_display }}{% else %}—{% endif %}</td>
+                        <td>{{ check.common_name|default:"—" }}</td>
+                        <td>{% if check.valid_until %}{{ check.valid_until|date:"d/m/Y H:i" }}{% else %}—{% endif %}</td>
+                        <td>{{ check.error_message|default:"—" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>Todavía no se ha realizado ninguna comprobación de este dominio.</p>
+            {% endif %}
+        </section>
+
+        <p><a href="{% url 'domains:detail' domain.pk %}">Volver al dominio</a></p>
+    </main>
+</body>
+</html>

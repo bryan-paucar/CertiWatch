@@ -1,20 +1,34 @@
 import hashlib
 import ipaddress
 import logging
+import math
 import socket
 import ssl
 from datetime import datetime, timedelta, timezone
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import transaction
 
-from certificates.models import Certificate, CertificateCheck, CertificateStatus, CheckStatus
+from certificates.models import (
+    Certificate, CertificateCheck, CertificateCheckThrottle, CertificateStatus, CheckStatus,
+)
 from domains.models import Domain
 
 
 logger = logging.getLogger(__name__)
 CONNECTION_TIMEOUT = 5
 CERT_HAS_EXPIRED = 10
+
+
+class CheckRateLimitError(Exception):
+    """Se ha superado el intervalo mínimo entre comprobaciones de un dominio."""
+
+    def __init__(self, retry_after_seconds):
+        super().__init__(
+            f"Debe esperar {retry_after_seconds} segundos antes de volver a comprobar el dominio."
+        )
+        self.retry_after_seconds = retry_after_seconds
 
 
 class _CheckError(Exception):
@@ -222,6 +236,24 @@ def _persist_result(domain, database, hostname, port, started_at, status, certif
         return check
 
 
+def _reserve_check(domain, database, started_at):
+    """Reserva de forma atómica el inicio de una comprobación del dominio."""
+    interval = settings.CERTIFICATE_CHECK_MIN_INTERVAL_SECONDS
+    with transaction.atomic(using=database):
+        # get_or_create tolera la creación concurrente del primer registro.
+        CertificateCheckThrottle.objects.using(database).get_or_create(domain_id=domain.pk)
+        throttle = CertificateCheckThrottle.objects.using(database).select_for_update().get(
+            domain_id=domain.pk
+        )
+        if interval > 0 and throttle.last_started_at is not None:
+            elapsed = (started_at - throttle.last_started_at).total_seconds()
+            remaining = interval - elapsed
+            if remaining > 0:
+                raise CheckRateLimitError(math.ceil(remaining))
+        throttle.last_started_at = started_at
+        throttle.save(update_fields=["last_started_at"])
+
+
 def check_domain(domain: Domain) -> CertificateCheck:
     started_at = _now()
     hostname = domain.hostname.lower() if isinstance(domain, Domain) and isinstance(
@@ -229,6 +261,8 @@ def check_domain(domain: Domain) -> CertificateCheck:
     ) else ""
     port = domain.port if isinstance(domain, Domain) else None
     database, saved_domain = _validate_saved_domain(domain)
+    # La reserva se realiza antes de cualquier operación de red.
+    _reserve_check(domain, database, started_at)
     try:
         if domain.hostname != saved_domain.hostname or domain.port != saved_domain.port:
             raise _CheckError(CheckStatus.CHECK_ERROR, "El dominio cambió durante la comprobación.")

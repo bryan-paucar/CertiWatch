@@ -49,3 +49,12 @@ class CertificateCheck(models.Model):
 
     class Meta:
         ordering = ["-checked_at", "-id"]
+
+
+class CertificateCheckThrottle(models.Model):
+    """Inicio de la última comprobación autorizada de cada dominio."""
+
+    domain = models.OneToOneField(
+        "domains.Domain", on_delete=models.CASCADE, related_name="certificate_check_throttle"
+    )
+    last_started_at = models.DateTimeField(null=True, blank=True)

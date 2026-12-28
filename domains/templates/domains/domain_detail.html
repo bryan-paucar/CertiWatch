@@ -7,6 +7,11 @@
 <body>
     <h1>{{ domain.hostname }}:{{ domain.port }}</h1>
     <p>Supervisión: {% if domain.is_active %}activa{% else %}inactiva{% endif %}</p>
+    <form method="post" action="{% url 'certificates:check' domain.pk %}">
+        {% csrf_token %}
+        <button type="submit">Comprobar certificado</button>
+    </form>
+    <p><a href="{% url 'certificates:history' domain.pk %}">Ver historial de certificados</a></p>
     <p><a href="{% url 'domains:update' domain.pk %}">Editar</a></p>
     <p><a href="{% url 'domains:delete' domain.pk %}">Eliminar</a></p>
     <p><a href="{% url 'domains:list' %}">Volver al listado</a></p>
