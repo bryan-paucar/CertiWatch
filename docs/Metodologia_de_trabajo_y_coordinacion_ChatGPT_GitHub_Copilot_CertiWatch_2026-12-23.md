@@ -73,7 +73,7 @@ Las dependencias entre funcionalidades se coordinarán mediante los contratos t�
 
 ## **3\. Distribución de responsabilidades**
 
-### **3.1. ChatGPT: dirección técnica y coordinación**
+### **3.1. ChatGPT: dirección técnica y documental**
 
 ChatGPT será el responsable de dirigir técnicamente el desarrollo de CertiWatch.
 
@@ -95,14 +95,15 @@ Sus responsabilidades serán:
 * Definir y revisar las pruebas.  
 * Comprobar la coherencia entre módulos.  
 * Determinar cuándo una tarea puede considerarse terminada.  
-* Actualizar la documentación técnica y de continuidad.  
+* Analizar los avances y determinar los documentos que deben crearse o actualizarse, su contenido y cuándo elaborar un nuevo informe de continuidad.  
+* Preparar instrucciones documentales concretas y revisar la coherencia de los documentos y del resultado implementado.  
 * Preparar la siguiente tarea sin trasladar innecesariamente decisiones al equipo.
 
 ChatGPT no se limitará a proponer alternativas. Cuando disponga de información suficiente, analizará las opciones y establecerá directamente la solución que considere más adecuada.
 
 No solicitará al equipo que valide decisiones técnicas que correspondan a su responsabilidad.
 
-### **3.2. GitHub Copilot: implementación**
+### **3.2. GitHub Copilot: ejecución de programación y documentación**
 
 GitHub Copilot será la herramienta de asistencia a la programación utilizada desde los entornos de desarrollo de los integrantes.
 
@@ -117,9 +118,10 @@ Sus funciones incluirán:
 * Proponer correcciones dentro de las instrucciones recibidas.  
 * Refactorizar código cuando se solicite.  
 * Explicar el funcionamiento de las implementaciones.  
-* Ayudar a preparar documentación técnica.
+* Crear directamente documentos Markdown e informes de continuidad y actualizar `technical-decisions.md`, otros documentos técnicos y normativos y `.github/copilot-instructions.md`, cuando se solicite.  
+* Consultar el repositorio para obtener información verificable, mantener la estructura y coherencia documental e informar de los archivos creados o modificados.
 
-Copilot deberá respetar las decisiones establecidas por ChatGPT y las fuentes oficiales del proyecto.
+Copilot será el ejecutor documental habitual y deberá respetar las decisiones establecidas por ChatGPT y las fuentes oficiales del proyecto. No inventará decisiones ni ampliará el alcance de las instrucciones recibidas.
 
 No deberá modificar unilateralmente:
 
@@ -145,6 +147,7 @@ Cada integrante será responsable de:
 * Facilitar los resultados de las pruebas y verificaciones.  
 * Comunicar errores y problemas del entorno.  
 * Realizar las operaciones de Git que requieran su intervención.  
+* Revisar los cambios de Copilot, revisar y aprobar los Pull Requests y actualizar las copias externas de referencia cuando corresponda.  
 * Mantener la confidencialidad de credenciales y datos de acceso.
 
 Los integrantes no tendrán que investigar alternativas técnicas, diseñar la arquitectura ni decidir cómo resolver problemas de programación cuando ChatGPT pueda hacerlo.
@@ -288,7 +291,7 @@ ChatGPT determinará:
 * Qué documentación debe actualizarse.  
 * Cuál es la siguiente tarea.
 
-Se actualizarán los informes de continuidad cuando exista un avance suficientemente relevante para justificarlo.
+ChatGPT determinará cuándo es necesario crear un informe de continuidad y qué información debe contener, siguiendo el apartado 10.
 
 No será necesario crear un informe independiente después de cada modificación menor.
 
@@ -298,8 +301,8 @@ Para evitar confusiones, ChatGPT identificará expresamente la herramienta que c
 
 | Indicación | Actividad |
 | :---- | :---- |
-| **CHATGPT** | Análisis, investigación, decisiones técnicas, documentación, revisión y coordinación. |
-| **IDE \+ GITHUB COPILOT** | Análisis del código existente e implementación de los cambios indicados. |
+| **CHATGPT** | Análisis, decisiones técnicas y documentales, instrucciones, revisión y coordinación. |
+| **IDE \+ GITHUB COPILOT** | Consulta del repositorio y ejecución directa de los cambios de código y documentación indicados. |
 | **TERMINAL** | Comandos, migraciones, pruebas, Git y verificaciones del entorno. |
 | **GITHUB** | Pull Requests, revisión de cambios, integración y gestión del repositorio. |
 
@@ -439,6 +442,23 @@ No se ejecutarán instrucciones que puedan eliminar, sobrescribir o perder cambi
 
 Si existe riesgo de pérdida de trabajo, ChatGPT determinará el procedimiento seguro para conservarlo antes de continuar.
 
+### **7.6. Revisión de diferencias**
+
+Antes de revisar, se identificará la rama y el alcance de la comparación. Los comandos tienen finalidades distintas:
+
+* `git status -sb`: estado resumido de la rama y del repositorio, incluidos archivos no rastreados.  
+* `git diff --stat`: resumen de los cambios no preparados.  
+* `git diff --name-only`: nombres de los archivos con cambios no preparados.  
+* `git diff`: diferencias no preparadas.  
+* `git diff --cached`: diferencias preparadas para el commit.  
+* Comparaciones entre ramas o commits: diferencias entre las referencias seleccionadas, cuando corresponda; no incluyen automáticamente los cambios locales.
+
+Los comandos `diff` no muestran por sí solos el contenido de archivos no rastreados; se identificarán con `git status` y se revisarán directamente. Se comprobarán tanto los cambios preparados como los no preparados cuando existan.
+
+Para diferencias extensas, se evitará mostrar todo el contenido mediante el paginador y se utilizará `git --no-pager diff`, con las opciones o referencias que correspondan. Si resulta más práctico, se guardará la comparación extensa en un archivo `.diff` adjuntable, fuera del repositorio; no se generará innecesariamente ni se incorporará al repositorio. Salir del paginador con `q` no significa que una modificación esté incompleta y no se sacarán conclusiones a partir de una salida parcial.
+
+Revisar las diferencias no equivale a revisar el documento final. Cuando el alcance lo justifique, se comprobarán también el contenido completo y la coherencia global de documentos importantes como `technical-decisions.md` y `.github/copilot-instructions.md`.
+
 ## **8\. Gestión de errores y problemas técnicos**
 
 Cuando aparezca un error, el procedimiento será el siguiente:
@@ -492,9 +512,9 @@ Si alguna comprobación no puede ejecutarse, se indicará expresamente cuál es 
 
 ## **10\. Documentación y continuidad**
 
-GitHub será la fuente oficial de la documentación técnica y normativa versionada. Google Drive conservará copias de consulta y respaldo; los documentos incorporados al proyecto de ChatGPT se utilizarán como fuentes de referencia y pueden requerir actualización. Ni Google Drive ni las copias de ChatGPT serán fuentes maestras independientes. No se afirmará que estos servicios se sincronizan automáticamente con GitHub. Las copias se actualizarán cuando resulte necesario, evitando duplicaciones innecesarias.
+GitHub será la fuente oficial de la documentación técnica y normativa versionada. Google Drive conservará copias de consulta y respaldo; los documentos incorporados al proyecto de ChatGPT se utilizarán como fuentes de referencia y pueden requerir actualización. Copilot Spaces centralizará las fuentes e instrucciones compartidas. Ni Google Drive ni las copias de ChatGPT serán fuentes maestras independientes. No se presumirá sincronización automática entre estos servicios. Las copias se actualizarán cuando resulte necesario, evitando duplicaciones innecesarias.
 
-ChatGPT analizará los cambios del proyecto, identificará los documentos y apartados afectados y establecerá el contenido técnico y normativo que debe actualizarse. GitHub Copilot podrá aplicar modificaciones en los archivos Markdown del repositorio local cuando reciba instrucciones concretas, sin modificar decisiones técnicas por iniciativa propia. El equipo revisará las diferencias, ejecutará las operaciones Git y aprobará los Pull Requests.
+ChatGPT analizará los cambios, identificará los documentos afectados, definirá su contenido y dirigirá el trabajo documental. Copilot redactará y materializará habitualmente los cambios directamente en los archivos del repositorio, siguiendo instrucciones concretas y sin modificar decisiones por iniciativa propia. No será el procedimiento habitual entregar documentos completos al equipo para copiarlos y pegarlos manualmente. El equipo revisará los cambios, realizará las operaciones Git y aprobará los Pull Requests.
 
 Los documentos técnicos y normativos versionados son documentos vivos. Cuando cambie una funcionalidad o decisión, se actualizarán únicamente los apartados afectados, evitando reemplazar documentos completos si no es necesario y manteniendo la coherencia entre la documentación y el código. Si una decisión sustituye a otra, se identificará expresamente la decisión anterior sustituida.
 
@@ -507,7 +527,7 @@ Se actualizarán especialmente:
 * `deployment.md`, cuando cambie la configuración de despliegue.  
 * `ai-development.md`, cuando existan decisiones o procedimientos de desarrollo con IA que deban conservarse.
 
-Los informes de continuidad se actualizarán cuando sea necesario conservar un punto de referencia para retomar el desarrollo y exista un avance suficientemente significativo. Cada informe nuevo tendrá un nombre de archivo que incluya la fecha. Los informes anteriores se conservarán como registros históricos, no se sobrescribirán y no se generará un informe por cada pequeña modificación.
+ChatGPT determinará cuándo es necesario elaborar un nuevo informe de continuidad y qué información debe contener. Copilot creará directamente el archivo Markdown en `docs/`, con un nombre que incluya la fecha, consultando el estado real del repositorio y utilizando la información que ChatGPT proporcione sobre avances, verificaciones y pendientes. No se presentará como verificado lo que no se haya comprobado. Los informes anteriores se conservarán como registros históricos y no se sobrescribirán; no se generará un informe por cada pequeña modificación. No será necesario que el usuario copie un informe redactado por ChatGPT para que Copilot lo reproduzca.
 
 No se crearán documentos duplicados para registrar información que ya tenga un lugar adecuado.
 
@@ -515,19 +535,27 @@ Los informes históricos se conservarán como antecedentes y no prevalecerán so
 
 ### **10.1. Procedimiento de actualización documental**
 
-Al finalizar una tarea de desarrollo que afecte a la documentación, se seguirá este procedimiento:
+Para actualizar la documentación se seguirá este procedimiento, tanto si está vinculada a desarrollo como si es una tarea documental independiente:
 
-Este flujo de actualización al cierre no sustituye la documentación previa obligatoria de decisiones que afecten a la arquitectura, los modelos, las relaciones, la seguridad o los contratos entre módulos. Esas decisiones se documentarán antes de su implementación conforme a `technical-decisions.md`; al finalizar la tarea se actualizarán los apartados necesarios para reflejar el resultado y mantener la coherencia documental.
+Este flujo no sustituye la documentación previa obligatoria de decisiones que afecten a la arquitectura, los modelos, las relaciones, la seguridad o los contratos entre módulos. Esas decisiones se documentarán antes de su implementación conforme a `technical-decisions.md`; al finalizar la tarea se actualizarán los apartados necesarios para reflejar el resultado y mantener la coherencia documental.
 
-1. Finalizar la tarea de desarrollo.  
-2. Identificar los documentos afectados.  
-3. Determinar qué apartados deben actualizarse.  
-4. Aplicar los cambios con Copilot o mediante edición directa, siguiendo las decisiones establecidas.  
-5. Revisar las diferencias con Git.  
-6. Comprobar la coherencia documental y técnica.  
-7. Incorporar los cambios en la rama correspondiente: `feature/*` o `fix/*` para documentación vinculada, `docs/*` para cambios independientes.  
-8. Integrar mediante Pull Request.  
-9. Actualizar las copias de referencia de Google Drive y ChatGPT cuando corresponda.
+1. ChatGPT analiza los cambios del proyecto.  
+2. ChatGPT identifica los documentos afectados.  
+3. ChatGPT define el contenido y prepara instrucciones concretas para Copilot.  
+4. Copilot consulta los documentos y archivos pertinentes del repositorio.  
+5. Copilot crea o modifica directamente los archivos.  
+6. Copilot informa de los cambios realizados.  
+7. ChatGPT revisa el resultado y determina si necesita correcciones.  
+8. Se revisan las diferencias con Git conforme al apartado 7.6.  
+9. Se integra la documentación mediante el procedimiento de ramas y Pull Requests vigente.
+
+La documentación vinculada a una funcionalidad o corrección se incluirá en la misma rama y Pull Request que el código. Los cambios documentales independientes utilizarán `docs/*`; podrán agruparse cambios relacionados y no se crearán ramas independientes para cada pequeño cambio. Después se actualizarán las copias de referencia de Google Drive y ChatGPT cuando corresponda y se comprobarán las fuentes e instrucciones de Copilot Spaces según su normativa.
+
+### **10.2. Archivos compartidos con ChatGPT**
+
+Cuando necesite revisar un archivo completo, ChatGPT solicitará preferentemente que se adjunte el original, en lugar de pedir que se copie mediante `Get-Content`. Para comparar versiones solicitará los archivos concretos necesarios; si debe revisar varios, indicará cuáles y podrá solicitar un ZIP cuando sea más práctico.
+
+No solicitará de nuevo archivos ya disponibles cuya versión siga siendo válida, pero tampoco asumirá que una versión previamente compartida coincide con la versión actual del repositorio. Los comandos de terminal se utilizarán para comprobaciones puntuales, no para trasladar documentos extensos innecesariamente. Se solicitará únicamente la información imprescindible para continuar.
 
 ## **11\. Coordinación entre ChatGPT y Copilot**
 
@@ -547,9 +575,9 @@ El procedimiento habitual será:
 
 Este procedimiento no implica que el integrante tenga que intervenir en cada fase.
 
-ChatGPT realizará directamente todas las actividades que pueda completar con la documentación, el código y las herramientas disponibles.
+ChatGPT dirigirá y revisará el trabajo documental: analizará los cambios, determinará los documentos afectados y su contenido, preparará instrucciones concretas y revisará los resultados. Copilot ejecutará habitualmente las modificaciones documentales directamente en los archivos del repositorio, siguiendo esas instrucciones y sin alterar unilateralmente las decisiones vigentes.
 
-La intervención humana se limitará a las operaciones que requieran acceso o capacidades que no estén disponibles para ChatGPT.
+El equipo supervisará e integrará los cambios conforme al apartado 3.3 y facilitará la información y los accesos imprescindibles, sin asumir la dirección técnica.
 
 ## **12\. Seguridad y protección de la información**
 

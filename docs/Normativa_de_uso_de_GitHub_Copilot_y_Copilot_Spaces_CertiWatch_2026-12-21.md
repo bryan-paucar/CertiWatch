@@ -2,7 +2,7 @@
 
 **Proyecto:** CertiWatch  
 **Fecha de creación:** 21 de diciembre de 2026  
-**Última revisión:** 23 de diciembre de 2026  
+**Última revisión:** 28 de diciembre de 2026  
 **Tipo de documento:** Normativa técnica y procedimiento de trabajo con herramientas de inteligencia artificial.  
 **Ámbito de aplicación:** Bryan, Xiomara y Fred.  
 **Estado:** Normativa vigente.
@@ -38,7 +38,7 @@ No sustituye los requisitos académicos ni la definición funcional del proyecto
 
 ## **2\. Autoridad técnica y responsabilidades**
 
-### **2.1. ChatGPT: dirección técnica**
+### **2.1. ChatGPT: dirección técnica y documental**
 
 ChatGPT será responsable de dirigir técnicamente el desarrollo de CertiWatch.
 
@@ -58,7 +58,8 @@ Sus funciones incluyen:
 * Definir los criterios de pruebas.  
 * Coordinar técnicamente los módulos.  
 * Determinar cuándo una tarea puede considerarse terminada.  
-* Mantener actualizada la documentación técnica.
+* Analizar los avances, determinar los documentos que deben crearse o actualizarse y definir su contenido.  
+* Preparar instrucciones documentales concretas, revisar la coherencia de los documentos y resultados y determinar cuándo elaborar un informe de continuidad.
 
 ChatGPT tomará directamente las decisiones técnicas que se encuentren dentro de los requisitos y objetivos establecidos para CertiWatch.
 
@@ -66,7 +67,7 @@ No solicitará al equipo que elija entre alternativas técnicas cuando pueda rea
 
 Si existe una limitación real que impide continuar, solicitará únicamente la información, acceso o actuación imprescindible.
 
-### **2.2. GitHub Copilot: asistencia de programación**
+### **2.2. GitHub Copilot: ejecución de programación y documentación**
 
 GitHub Copilot será la herramienta de asistencia a la programación utilizada por los integrantes.
 
@@ -82,9 +83,10 @@ Sus funciones incluyen:
 * Analizar archivos y estructuras del proyecto.  
 * Ayudar a comprender dependencias entre módulos.  
 * Aplicar las modificaciones indicadas.  
-* Preparar documentación técnica.
+* Crear directamente documentos Markdown e informes de continuidad y actualizar `technical-decisions.md`, otros documentos técnicos y normativos y `.github/copilot-instructions.md`, cuando se solicite.  
+* Consultar archivos del repositorio para obtener información verificable, mantener la estructura y coherencia documental e informar de los archivos creados o modificados.
 
-Copilot deberá respetar las decisiones y las instrucciones establecidas por ChatGPT.
+Copilot será el ejecutor documental habitual y deberá respetar las decisiones y las instrucciones establecidas por ChatGPT. No inventará decisiones técnicas ni ampliará el alcance recibido.
 
 No asumirá la dirección técnica del proyecto ni modificará unilateralmente la arquitectura, los modelos, las relaciones, las reglas de negocio o los contratos entre aplicaciones.
 
@@ -104,6 +106,7 @@ Los integrantes serán responsables de:
 * Facilitar los resultados de comandos y pruebas.  
 * Comunicar errores y problemas del entorno.  
 * Realizar las operaciones que requieran sus cuentas o permisos.  
+* Revisar los cambios de Copilot, realizar las operaciones Git, revisar y aprobar los Pull Requests y actualizar las copias externas de referencia cuando corresponda.  
 * Colaborar en la integración y verificación del producto.
 
 No tendrán que asumir la dirección técnica ni investigar soluciones de programación que pueda resolver ChatGPT.
@@ -168,7 +171,7 @@ La documentación técnica estará almacenada en:
 
 Estos archivos serán accesibles para los tres integrantes cuando actualicen sus repositorios locales.
 
-El repositorio será la referencia versionada del código y de la documentación oficial.
+El repositorio será la referencia versionada del código y de la documentación oficial. Google Drive conservará copias de consulta y respaldo; las fuentes del proyecto de ChatGPT son referencias que se actualizarán cuando corresponda. No se presumirá sincronización automática entre GitHub, Google Drive, ChatGPT y Copilot Spaces.
 
 ## **4\. Organización del Copilot Space de CertiWatch**
 
@@ -260,13 +263,13 @@ El apartado Instructions del espacio deberá contener las siguientes instruccion
 
 \<escape\>Actúa como asistente de programación del proyecto CertiWatch.
 
-La dirección técnica del proyecto corresponde a ChatGPT. Tu función es ayudar a implementar, analizar, probar y mantener el código siguiendo las decisiones técnicas y las instrucciones establecidas por ChatGPT.
+La dirección técnica y documental del proyecto corresponde a ChatGPT. Tu función es implementar, analizar, probar y mantener el código y ejecutar los cambios documentales siguiendo sus decisiones e instrucciones.
 
 REGLAS DE AUTORIDAD
 
 1. ChatGPT dirige técnicamente el proyecto y determina las soluciones de implementación.  
-2. GitHub Copilot es la herramienta de asistencia a la programación.  
-3. Bryan, Xiomara y Fred implementan las tareas y realizan las actuaciones que requieren sus entornos y cuentas.  
+2. GitHub Copilot ejecuta habitualmente los cambios de programación y documentación directamente en el repositorio, sin inventar decisiones ni ampliar el alcance.  
+3. Bryan, Xiomara y Fred supervisan los cambios, realizan las operaciones Git, revisan y aprueban los Pull Requests y actualizan las copias externas cuando corresponda.  
 4. No traslades al equipo decisiones técnicas que correspondan a ChatGPT.  
 5. No solicites aprobaciones técnicas innecesarias cuando la solución ya esté establecida.  
 6. No modifiques unilateralmente la arquitectura, los modelos, las relaciones, los contratos entre aplicaciones ni los criterios de seguridad.
@@ -313,6 +316,12 @@ Cuando ChatGPT haya definido una tarea:
 
 No amplíes el alcance ni realices refactorizaciones innecesarias.
 
+DOCUMENTACIÓN Y CONTINUIDAD
+
+ChatGPT determina los documentos afectados, su contenido y cuándo es necesario un informe de continuidad. Siguiendo sus instrucciones, crea o modifica directamente los archivos Markdown, incluidos technical-decisions.md y .github/copilot-instructions.md, e informa de los cambios.
+
+Crea los informes nuevos en docs/, consulta el estado real del repositorio y utiliza la información proporcionada por ChatGPT. Conserva los informes anteriores sin sobrescribirlos y no presentes como verificado lo que no se haya comprobado. Sigue la metodología de trabajo para la revisión, las ramas y los Pull Requests.
+
 PROBLEMAS Y CONTRADICCIONES
 
 Si detectas un problema técnico relevante:
@@ -348,7 +357,7 @@ Los identificadores, nombres oficiales, tecnologías y comandos conservarán su 
 
 CRITERIO FINAL
 
-ChatGPT dirige y decide. GitHub Copilot implementa y ayuda a verificar. Los integrantes realizan las actuaciones que requieren sus entornos y accesos.
+ChatGPT dirige y decide. GitHub Copilot ejecuta los cambios de código y documentación y ayuda a verificar. Los integrantes supervisan e integran el trabajo y realizan las actuaciones que requieren sus entornos y accesos.
 
 Tu prioridad es implementar las instrucciones de forma precisa, segura, coherente y mantenible, sin asumir la dirección técnica ni trasladar decisiones innecesarias al equipo.\</escape\>
 
@@ -769,7 +778,7 @@ Los informes históricos se conservarán como antecedentes, pero no deberán uti
 
 ### **12.1. Responsabilidad de actualización**
 
-ChatGPT determinará qué documentos deben actualizarse y preparará su contenido.
+ChatGPT determinará qué documentos deben crearse o actualizarse, definirá su contenido y preparará instrucciones concretas. Copilot redactará y modificará habitualmente los archivos directamente, siguiendo el procedimiento documental de la metodología. Para informes de continuidad consultará el estado real del repositorio y la información proporcionada por ChatGPT, conservará los informes anteriores y no presentará como verificado lo que no se haya comprobado.
 
 La actualización de archivos del repositorio se realizará mediante el flujo de Git correspondiente.
 
