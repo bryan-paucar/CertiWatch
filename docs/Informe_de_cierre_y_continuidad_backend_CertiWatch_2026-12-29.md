@@ -57,7 +57,13 @@ Intervalo mínimo de **60 segundos por dominio** (`CERTIFICATE_CHECK_MIN_INTERVA
 
 ### **2.7. Comportamientos a tener en cuenta en la integración**
 
-Observaciones obtenidas por revisión del código. No son cambios aprobados; **ChatGPT debe determinar** si requieren alguna corrección o si cada módulo consumidor debe contemplarlas.
+Observaciones obtenidas por revisión del código. Las cuatro quedan **aceptadas como comportamientos actuales conocidos** y como decisiones de integración pendientes de evolución, no como defectos que deban corregirse inmediatamente.
+
+* **No se requiere modificar ahora el servicio TLS.**
+* Frontend y notificaciones deben tener en cuenta estas particularidades.
+* Cualquier evolución futura requiere una tarea técnica justificada, pruebas y revisión.
+* `check_error` no debe interpretarse automáticamente como certificado caducado.
+* `Certificate.status` no debe considerarse un indicador actualizado en tiempo real.
 
 | Comportamiento actual | Efecto para frontend y notificaciones |
 | :---- | :---- |
@@ -153,7 +159,7 @@ La aplicación `notifications` mantiene su estructura inicial. El correo está c
 
 * Mantener dominios, certificados, comprobaciones TLS e historial.
 * Apoyar la integración con los servicios y modelos existentes.
-* Corregir los defectos que se detecten y atender lo que ChatGPT determine sobre el apartado 2.7.
+* Corregir los defectos que se detecten y abordar las evoluciones del apartado 2.7 solo mediante una tarea técnica justificada.
 
 ### **6.3. Lógica que no debe duplicarse ni modificarse sin justificación**
 
@@ -170,12 +176,14 @@ La aplicación `notifications` mantiene su estructura inicial. El correo está c
 
 ### **7.2. Estado de trabajo conocido**
 
-Antes de crear este archivo, el árbol de trabajo estaba limpio. El único cambio de esta tarea es este informe, sin commit ni push; no forma parte de `4aee1b3`. No se han modificado código, modelos ni migraciones.
+El commit inicial `582182e0e570a324613a9c68a674c1156dec0b27` contiene la primera versión del informe. Las modificaciones posteriores se incorporarán en un commit adicional de la misma rama `docs/backend-closure-report`, que se publicará antes de completar la revisión del Pull Request.
+
+No se han modificado código de aplicación, modelos ni migraciones.
 
 ### **7.3. Próximos pasos recomendados**
 
-1. Revisar este informe y llevarlo a una rama `docs/*` antes de confirmarlo, para integrarlo mediante Pull Request.
-2. Trasladar a ChatGPT las observaciones del apartado 2.7, preferiblemente antes de implementar los avisos.
+1. Actualizar la rama `docs/backend-closure-report` con las modificaciones pendientes y completar la revisión del Pull Request antes de integrarlo.
+2. Tener en cuenta las particularidades del apartado 2.7 al implementar el frontend y los avisos.
 3. Continuar autenticación e interfaz, y automatización y notificaciones, sobre los contratos existentes.
 4. Al integrar cada entrega, aplicar las comprobaciones del apartado 6.1.
 5. Completar las pruebas de integración y E2E y preparar el despliegue.
